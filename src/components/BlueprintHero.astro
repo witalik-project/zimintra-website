@@ -1,0 +1,62 @@
+---
+import Rotor from './Rotor.astro';
+import { hero } from '../content/hero';
+import { href, routes, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const h = hero[lang];
+const contact = href(routes.contact[lang]);
+const names = lang === 'lt'
+  ? { hood: 'Gartraukis', duct: 'Riebalų ortakis', oz: 'Ozonatorius', fan: 'Ventiliatorius', ahu: 'Vėdinimo įrenginys', out: 'Į lauką', kitchen: 'Virtuvė' }
+  : { hood: 'Hood', duct: 'Grease duct', oz: 'Ozonator', fan: 'Fan', ahu: 'Air handling unit', out: 'Outside', kitchen: 'Kitchen' };
+const flow = 'M190 332C190 296 208 276 210 250L210 106Q210 90 226 90L1150 90';
+---
+<section class="band bp">
+  <div class="wrap bp-head">
+    <h1>{h.h1}</h1>
+    <div>
+      <p class="lede">{h.lede}</p>
+      <div class="actions">
+        <a class="btn btn-fault" href={`${contact}#gedimas`}>{h.report}</a>
+        <a class="btn btn-ghost" href={`${contact}#pasiulymas`}>{h.quote}</a>
+      </div>
+    </div>
+  </div>
+  <div class="bp-stage">
+    <svg viewBox="0 0 1200 440" role="img" aria-label={h.figure}>
+      <defs>
+        <linearGradient id="bp-air" gradientUnits="userSpaceOnUse" x1="190" y1="0" x2="1150" y2="0">
+          <stop offset="0" stop-color="#e0905a" /><stop offset="0.35" stop-color="#d9b48a" /><stop offset="0.62" stop-color="#aee0ea" /><stop offset="1" stop-color="#d8f3f8" />
+        </linearGradient>
+        <radialGradient id="bp-sky" cx="1" cy="0.2" r="0.9"><stop offset="0" stop-color="#cfe7ee" stop-opacity="0.35" /><stop offset="1" stop-color="#cfe7ee" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect x="760" y="0" width="440" height="300" fill="url(#bp-sky)" />
+      <g class="bp-line">
+        <rect x="40" y="150" width="380" height="250" rx="2" class="room" />
+        <path d="M10 400H1190" />
+        <path d="M120 400V345H300V400M130 345h160" />
+        <path d="M150 345l8-18h52l8 18M230 345l8-18h52l8 18" />
+        <path d="M90 250H330L250 200H170Z" />
+        <path d="M210 200V106Q210 90 226 90H430M520 90H600M680 90H760M960 90H1150" class="pipe" />
+        <path d="M210 200V106Q210 90 226 90H430M520 90H600M680 90H760M960 90H1150" class="pipe-in" />
+        <rect x="430" y="52" width="90" height="76" rx="4" />
+        <rect x="760" y="46" width="200" height="88" rx="6" />
+        <path d="M800 54V126M830 54V126M860 54V126M890 54V126M920 54V126" class="thin" />
+        <circle cx="640" cy="90" r="44" />
+      </g>
+      <g class="bp-fan"><g transform="translate(640 90) scale(15) translate(-2.5 -2.5)"><Rotor class="spin" /></g></g>
+      <text x="475" y="44" text-anchor="middle">{names.oz}</text>
+      <text x="640" y="34" text-anchor="middle">{names.fan}</text>
+      <text x="860" y="36" text-anchor="middle">{names.ahu}</text>
+      <text x="250" y="224" text-anchor="middle">{names.hood}</text>
+      <text x="226" y="150">{names.duct}</text>
+      <text x="60" y="176">{names.kitchen}</text>
+      <text x="1186" y="76" text-anchor="end">{names.out}</text>
+      <g class="bp-air">
+        <path d={flow} class="stream s1" /><path d={flow} class="stream s2" /><path d={flow} class="stream s3" />
+      </g>
+      <g class="puffs">
+        {[0, 1, 2, 3, 4, 5].map((i) => <circle cx={176 + (i % 3) * 36} cy="326" r={7 + (i % 3) * 3} style={`animation-delay:${i * 0.7}s`} />)}
+      </g>
+    </svg>
+  </div>
+</section>

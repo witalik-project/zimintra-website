@@ -1,0 +1,19 @@
+---
+import ContactDetails from './ContactDetails.astro';
+import RequestForm from './RequestForm.astro';
+import { ui } from '../content/ui';
+import { href, routes, type Lang } from '../lib/site';
+const { lang, tone = 6 } = Astro.props as { lang: Lang; tone?: number };
+const t = ui[lang].contact;
+---
+<section class={`band tone-${tone}`} id="kontaktai-sekcija">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>{t.h2}</h2>
+      <p class="lead">{t.lead}</p>
+      <ContactDetails lang={lang} />
+      <p><a class="more" href={href(routes.contact[lang])}>{t.more}</a></p>
+    </div>
+    <RequestForm lang={lang} mode="short" />
+  </div>
+</section>

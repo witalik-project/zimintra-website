@@ -1,0 +1,8 @@
+---
+import ServicePage from '../../../templates/ServicePage.astro';
+import { services } from '../../../content/services';
+import { serviceSlugs } from '../../../lib/site';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: serviceSlugs[s.key].en.split('/').pop() }, props: { key: s.key } }));
+const { key } = Astro.props;
+---
+<ServicePage lang="en" serviceKey={key} />

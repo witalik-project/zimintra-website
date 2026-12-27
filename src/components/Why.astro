@@ -1,0 +1,60 @@
+---
+import { ui } from '../content/ui';
+import Unconf from './Unconf.astro';
+import type { Lang } from '../lib/site';
+const { lang, tone = 5 } = Astro.props as { lang: Lang; tone?: number };
+const t = ui[lang].why;
+---
+<section class={`band tone-${tone}`} id="kodel">
+  <div class="wrap why">
+    <div class="why-list">
+      <h2>{t.h2}</h2>
+      <ul>
+        {t.items.map((i) => (
+          <li>
+            <h3>{i.unconfirmed ? <Unconf lang={lang}>{i.h}</Unconf> : i.h}</h3>
+            <p>{i.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="map-box">
+      <h3>{t.map}</h3>
+      <svg class="baltic" viewBox="0 0 300 330" role="group" aria-label={t.map}>
+        <g class="country" data-c="ee" tabindex="0" role="button" aria-label={t.countries.ee}>
+          <path d="M60 20 L240 10 L255 60 L215 95 L110 100 L70 70 Z" />
+          <text x="150" y="62">{t.countries.ee}</text>
+        </g>
+        <g class="country" data-c="lv" tabindex="0" role="button" aria-label={t.countries.lv}>
+          <path d="M30 115 L110 100 L215 95 L260 120 L250 185 L160 200 L60 190 L25 160 Z" />
+          <text x="140" y="152">{t.countries.lv}</text>
+        </g>
+        <g class="country" data-c="lt" tabindex="0" role="button" aria-label={t.countries.lt}>
+          <path d="M50 205 L160 200 L250 185 L262 230 L235 280 L170 300 L85 290 L40 250 Z" />
+          <text x="150" y="250">{t.countries.lt}</text>
+        </g>
+        <circle class="city" cx="140" cy="42" r="4" /><circle class="city" cx="125" cy="130" r="4" />
+      </svg>
+      <p class="map-text" aria-live="polite">{t.countryText.lt}</p>
+      <ul class="map-texts" hidden>
+        <li data-c="lt">{t.countryText.lt}</li><li data-c="lv">{t.countryText.lv}</li><li data-c="ee">{t.countryText.ee}</li>
+      </ul>
+      <p class="fine">{t.mapNote}</p>
+    </div>
+  </div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('.map-box');
+  if (box) {
+    const text = box.querySelector<HTMLElement>('.map-text')!;
+    const all = [...box.querySelectorAll<SVGGElement>('.country')];
+    const copy = Object.fromEntries([...box.querySelectorAll<HTMLElement>('.map-texts li')].map((li) => [li.dataset.c!, li.textContent!]));
+    const pick = (c: string) => { all.forEach((g) => g.classList.toggle('on', g.dataset.c === c)); text.textContent = copy[c]; };
+    all.forEach((g) => {
+      g.addEventListener('click', () => pick(g.dataset.c!));
+      g.addEventListener('mouseenter', () => pick(g.dataset.c!));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.c!); } });
+    });
+    pick('lt');
+  }
+</script>

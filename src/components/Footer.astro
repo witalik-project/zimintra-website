@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+import Unconf from './Unconf.astro';
+import { company } from '../content/company';
+import { ui } from '../content/ui';
+import { href, routes, serviceSlugs, type Lang } from '../lib/site';
+import { services } from '../content/services';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href={href(routes.home[lang])} aria-label="Zimintra"><Logo /></a>
+      <p class="fine">{t.footer.areas}. {t.footer.hours}.</p>
+      <p><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
+      <p><a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a></p>
+    </div>
+    <nav aria-label={t.nav.services}>
+      <ul>
+        {services.map((s) => <li><a href={href(serviceSlugs[s.key][lang])}>{s.text[lang].name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Zimintra">
+      <ul>
+        <li><a href={href(routes.cases[lang])}>{t.nav.cases}</a></li>
+        <li><a href={href(routes.about[lang])}>{t.nav.about}</a></li>
+        <li><a href={href(routes.contact[lang])}>{t.nav.contact}</a></li>
+        <li><a href={href(routes.privacy[lang])}>{t.footer.privacy}</a></li>
+      </ul>
+    </nav>
+    <div class="fine">
+      <p>{company.name.value}</p>
+      <p>{t.footer.code}: <Unconf lang={lang}>{company.companyCode.value || '—'}</Unconf></p>
+      <p>{t.footer.address}: <Unconf lang={lang}>{company.address.value || '—'}</Unconf></p>
+      <p>© {new Date().getFullYear()} {company.name.value}. {t.footer.rights}.</p>
+    </div>
+  </div>
+</footer>

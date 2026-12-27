@@ -1,0 +1,11 @@
+---
+import { href, routes, type Lang } from '../lib/site';
+import { company } from '../content/company';
+import { hero } from '../content/hero';
+const { lang } = Astro.props as { lang: Lang };
+const t = hero[lang];
+---
+<div class="bottom-bar">
+  <a class="btn btn-call" href={`tel:${company.phoneTel.value}`}>{t.call}</a>
+  <a class="btn btn-fault" href={href(routes.contact[lang]) + '#gedimas'}>{t.report}</a>
+</div>

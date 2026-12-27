@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Unconf from '../components/Unconf.astro';
+import { company } from '../content/company';
+import { routes, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const m = {
+  lt: {
+    title: 'Privatumo politika | Zimintra', description: 'Kaip Zimintra tvarko užklausos formoje pateiktus duomenis: kas renkama, kam siunčiama, kiek laiko saugoma.', h1: 'Privatumo politika', crumb: 'Privatumas',
+    draft: 'Juodraštis. Reikalinga teisinė peržiūra prieš paskelbiant.',
+    s: [
+      ['Kas tvarko duomenis', `${company.name.value}. Įmonės kodas, adresas ir registras bus nurodyti čia patvirtinus.`],
+      ['Kokius duomenis renkame', 'Tik tuos, kuriuos įrašote į užklausos formą: gedimo ar paslaugos aprašymą, šalį, miestą, adresą, vardą, įmonę, telefoną, el. paštą, pageidaujamą laiką, žinutę ir iki 5 nuotraukų.'],
+      ['Kaip naudojame', 'Užklausos serveris patikrina duomenis ir el. paštu išsiunčia juos kartu su nuotraukomis įmonei. Jei nurodėte el. paštą, atsiunčiame patvirtinimą. Duomenis naudojame tik jūsų užklausai išnagrinėti ir atsakyti.'],
+      ['Nuotraukos', 'Nuotraukos sumažinamos jūsų naršyklėje, o vietos duomenys (pvz. GPS) pašalinami prieš siunčiant. Serveris jų viešai nelaiko, o laikinus failus ištrina išsiuntęs laišką.'],
+      ['Kiek laiko saugome', 'Laikotarpį nustatys įmonė prieš paskelbimą. Šiuo metu nenustatyta.'],
+      ['Slapukai ir sekimas', 'Svetainė nenaudoja sekimo slapukų, todėl slapukų juostos nėra. Neužbaigtą formą naršyklė gali išsaugoti jūsų įrenginyje (vietinėje atmintyje), kad nepamestumėte įvesto turinio. Jis niekur nesiunčiamas.'],
+      ['Jūsų teisės', 'Galite prašyti susipažinti su duomenimis, juos ištaisyti ar ištrinti. Rašykite adresu'],
+    ],
+    test: 'Testinėje versijoje užklausos nesiunčiamos ir nesaugomos.',
+  },
+  en: {
+    title: 'Privacy policy | Zimintra', description: 'How Zimintra handles the data you enter in the request form: what is collected, who receives it and how long it is kept.', h1: 'Privacy policy', crumb: 'Privacy',
+    draft: 'Draft. Legal review is required before publication.',
+    s: [
+      ['Who handles the data', `${company.name.value}. The company code, address and register will be added here once confirmed.`],
+      ['What we collect', 'Only what you enter in the request form: a description of the fault or service, country, city, address, name, company, phone, email, preferred time, message and up to 5 photos.'],
+      ['How we use it', 'The request endpoint validates the data and emails it to the company with the photos. If you gave an email, we send you a confirmation. We use the data only to look into your request and reply.'],
+      ['Photos', 'Photos are shrunk in your browser and location data (such as GPS) is removed before sending. The server does not keep them in a public folder and deletes temporary files after the email is sent.'],
+      ['How long we keep it', 'The company will set the period before publication. Not yet defined.'],
+      ['Cookies and tracking', 'The site uses no tracking cookies, so there is no cookie banner. Your browser may save an unfinished form on your device (local storage) so you do not lose what you typed. It is never sent anywhere.'],
+      ['Your rights', 'You can ask to see, correct or delete your data. Write to'],
+    ],
+    test: 'In the test version, requests are not sent or stored.',
+  },
+}[lang];
+---
+<Base lang={lang} title={m.title} description={m.description} paths={routes.privacy} crumbs={[{ name: m.crumb, path: routes.privacy[lang] }]}>
+  <PageHero lang={lang} h1={m.h1} crumbs={[{ label: m.crumb }]} />
+  <section class="band tone-6">
+    <div class="wrap narrow">
+      <p class="draft-note"><Unconf lang={lang}>{m.draft}</Unconf></p>
+      <p class="prose">{m.test}</p>
+      {m.s.map(([h, p], i) => (
+        <>
+          <h2 class="h-small">{h}</h2>
+          <p class="prose">{p}{i === m.s.length - 1 && <> <Unconf lang={lang}><a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></Unconf>.</>}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

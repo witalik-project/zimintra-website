@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Why from '../components/Why.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import { routes, type Lang } from '../lib/site';
+import { ui } from '../content/ui';
+const { lang } = Astro.props as { lang: Lang };
+const m = {
+  lt: {
+    title: 'Apie Zimintra: vėdinimo ir šaldymo priežiūra Baltijos šalyse', description: 'MB Zimintra veikia Lietuvoje, Latvijoje ir Estijoje: vėdinimo, oro ištraukimo, kondicionavimo ir šaldymo sistemų valymas, priežiūra ir remontas.', h1: 'Apie Zimintra',
+    lead: 'MB „Zimintra“ veikia Lietuvoje, Latvijoje ir Estijoje ir specializuojasi vėdinimo, oro ištraukimo ir šaldymo sistemų priežiūros srityje.',
+    p: ['Nuo 2023 metų dirbame su tarptautiniais restoranų tinklais ir prekybos įmonėmis: valome sistemas, jas prižiūrime ir remontuojame.', 'Mūsų stiprybė yra operatyvus reagavimas, techninė kompetencija ir gebėjimas spręsti sudėtingus inžinerinius uždavinius. Ne kartą išsprendėme gedimus, kurių nepavyko pašalinti 3–5 kitoms vietinėms įmonėms.', 'Avarinius iškvietimus priimame visą parą, visomis savaitės dienomis.'],
+    team: 'Komanda ir kontaktai',
+  },
+  en: {
+    title: 'About Zimintra: ventilation and refrigeration service in the Baltics', description: 'MB Zimintra operates in Lithuania, Latvia and Estonia: cleaning, maintenance and repair of ventilation, extraction, air conditioning and refrigeration systems.', h1: 'About Zimintra',
+    lead: 'MB “Zimintra” operates in Lithuania, Latvia and Estonia and specialises in servicing ventilation, air extraction and refrigeration systems.',
+    p: ['Since 2023 we have worked with international restaurant chains and retailers: cleaning systems, maintaining them and repairing them.', 'Our strengths are fast response, technical depth and the ability to solve complex engineering problems. We have repeatedly solved faults that 3–5 other local companies could not.', 'We take emergency calls around the clock, every day of the week.'],
+    team: 'Team and contact',
+  },
+}[lang];
+const crumbs = [{ name: ui[lang].nav.about, path: routes.about[lang] }];
+---
+<Base lang={lang} title={m.title} description={m.description} paths={routes.about} crumbs={crumbs}>
+  <PageHero lang={lang} h1={m.h1} lead={m.lead} crumbs={[{ label: ui[lang].nav.about }]} />
+  <section class="band tone-1">
+    <div class="wrap narrow">
+      {m.p.map((x) => <p class="prose">{x}</p>)}
+    </div>
+  </section>
+  <Why lang={lang} tone={4} />
+  <section class="band tone-5">
+    <div class="wrap narrow"><h2>{m.team}</h2><ContactDetails lang={lang} /></div>
+  </section>
+</Base>

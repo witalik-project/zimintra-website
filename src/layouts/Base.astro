@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
+import { href, isTestBuild, type Lang } from '../lib/site';
+import { assertConfirmed, company } from '../content/company';
+import { services } from '../content/services';
+import { ui } from '../content/ui';
+import { serviceSlugs } from '../lib/site';
+
+assertConfirmed();
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  paths: { lt: string; en: string };
+  crumbs?: { name: string; path: string }[];
+  noindex?: boolean;
+  home?: boolean;
+}
+const { lang, title, description, paths, crumbs = [], noindex = false, home = false } = Astro.props;
+const abs = (p: string) => new URL(href(p), Astro.site).href;
+const canonical = abs(paths[lang]);
+const other: Lang = lang === 'lt' ? 'en' : 'lt';
+
+const graph: object[] = [];
+if (home) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Zimintra',
+    legalName: company.name.value,
+    url: abs('/'),
+    telephone: company.phone.value,
+    areaServed: ['Lithuania', 'Latvia', 'Estonia'],
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+    makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.text[lang].name, url: abs(serviceSlugs[s.key][lang]) } })),
+  });
+}
+if (crumbs.length) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: ui[lang].home, path: lang === 'lt' ? '/' : '/en/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+  });
+}
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang={other} href={abs(paths[other])} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={abs(paths.lt)} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_GB'} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <meta name="theme-color" content="#000000" />
+    {(isTestBuild || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui[lang].skip}</a>
+    {isTestBuild && <div class="test-label">{lang === 'lt' ? 'Testinė versija' : 'Test version'}</div>}
+    <Header lang={lang} paths={paths} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+    <BottomBar lang={lang} />
+  </body>
+</html>

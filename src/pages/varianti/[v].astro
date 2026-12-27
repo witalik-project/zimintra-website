@@ -1,0 +1,7 @@
+---
+import Home from '../../templates/Home.astro';
+import { TARGET } from '../../lib/site';
+export const getStaticPaths = () => (TARGET === 'hostinger' ? [] : ['b', 'c', 'd'].map((v) => ({ params: { v } })));
+const { v } = Astro.params;
+---
+<Home lang="lt" variant={v as 'b' | 'c' | 'd'} />

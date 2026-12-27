@@ -1,0 +1,4 @@
+---
+const { id, text, opt } = Astro.props as { id: string; text: string; opt?: string };
+---
+<label for={id}>{text}{opt && <span class="opt-tag"> ({opt})</span>}</label>

@@ -1,0 +1,14 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import { routes, type Lang } from '../lib/site';
+type Crumb = { label: string; to?: string };
+const { lang, h1, lead, crumbs } = Astro.props as { lang: Lang; h1: string; lead?: string; crumbs: Crumb[] };
+---
+<section class="band tone-0 page-hero">
+  <div class="wrap">
+    <Breadcrumbs lang={lang} items={crumbs} home={routes.home[lang]} />
+    <h1>{h1}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

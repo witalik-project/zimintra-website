@@ -1,0 +1,51 @@
+---
+import { air } from '../content/air';
+import { hero } from '../content/hero';
+import { href, isTestBuild, routes, serviceSlugs, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = air[lang];
+const h = hero[lang];
+const contact = href(routes.contact[lang]);
+---
+<section class="air band tone-0" id="oro-kelias" aria-label={h.h1}>
+  <div class="air-sticky">
+    <canvas class="air-canvas" aria-hidden="true"></canvas>
+    <div class="air-intro">
+      <h1>{h.h1}</h1>
+      <p class="lede">{h.lede}</p>
+      <div class="actions">
+        <a class="btn btn-fault" href={`${contact}#gedimas`}>{h.report}</a>
+        <a class="btn btn-ghost" href={`${contact}#pasiulymas`}>{h.quote}</a>
+      </div>
+    </div>
+    <div class="tags" aria-hidden="true">
+      {t.stages.map((s, i) => i > 0 && <span class="tag3d" data-stage={i} data-anchor={s.anchor}>{s.name}</span>)}
+    </div>
+    <div class="air-bottom">
+      <ol class="air-steps">
+        {t.stages.map((s, i) => i > 0 && (
+          <li class="air-step" data-stage={i}>
+            <h2>{s.name}</h2>
+            <p>{s.text}</p>
+            {s.service && <a class="more" href={href(serviceSlugs[s.service][lang])}>{h.moreAbout}</a>}
+            {i === 7 && <p class="step-cta"><a class="btn btn-fault" href={`${contact}#gedimas`}>{h.report}</a></p>}
+          </li>
+        ))}
+      </ol>
+      <div class="stop">
+        <button type="button" class="switch stop-switch" role="switch" aria-checked="false">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="switch-text">{t.stop.label}</span>
+        </button>
+        <div class="stop-msg" hidden>
+          <p>{t.stop.msg}</p>
+          <a class="btn btn-fault" href={`${contact}?part=fan#gedimas`}>{t.stop.report}</a>
+        </div>
+      </div>
+    </div>
+    <div class="rail" role="group" aria-label={t.rail}>
+      {t.stages.map((s, i) => <button type="button" class={i === 0 ? 'now' : ''} aria-label={s.name} title={s.name}><span></span></button>)}
+    </div>
+  </div>
+</section>
+<script>import '../scripts/airscene';</script>

@@ -1,0 +1,36 @@
+---
+import CaseStepper from './CaseStepper.astro';
+import { cases } from '../content/cases';
+import { ui } from '../content/ui';
+import { href, routes, type Lang } from '../lib/site';
+const { lang, tone = 3 } = Astro.props as { lang: Lang; tone?: number };
+const t = ui[lang].cases;
+---
+<section class={`band tone-${tone}`} id="projektai">
+  <div class="wrap cases-home">
+    <h2>{t.h2}</h2>
+    <p class="lead">{t.lead}</p>
+    <ul class="case-tabs" role="list" hidden>
+      {cases.map((c, i) => <li><button type="button" data-tab={c.key} aria-pressed={i === 0 ? 'true' : 'false'}><span>{c.text[lang].city}</span>{c.text[lang].title}</button></li>)}
+    </ul>
+    <div class="case-list">
+      {cases.map((c) => <CaseStepper lang={lang} caseKey={c.key} />)}
+    </div>
+    <p class="more-row"><a class="btn btn-line" href={href(routes.cases[lang])}>{t.all}</a></p>
+    <p class="fine">{t.anonymous}</p>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.cases-home');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const items = [...root.querySelectorAll<HTMLElement>('.case')];
+    const show = (k: string) => {
+      items.forEach((i) => (i.hidden = i.dataset.case !== k));
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.tab === k)));
+    };
+    root.querySelector<HTMLElement>('.case-tabs')!.hidden = false;
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab!)));
+    show(tabs[0].dataset.tab!);
+  }
+</script>

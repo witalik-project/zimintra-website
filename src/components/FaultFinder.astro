@@ -1,0 +1,60 @@
+---
+import { ui } from '../content/ui';
+import { serviceByKey } from '../content/services';
+import { caseByKey } from '../content/cases';
+import { company } from '../content/company';
+import { href, routes, serviceSlugs, type Lang } from '../lib/site';
+const { lang, tone = 1 } = Astro.props as { lang: Lang; tone?: number };
+const t = ui[lang].finder;
+const contact = href(routes.contact[lang]);
+const casesBase = lang === 'lt' ? '/projektai/' : '/en/cases/';
+---
+<section class={`band tone-${tone}`} id="kas-nutiko">
+  <div class="wrap finder">
+    <h2>{t.h2}</h2>
+    <p class="lead">{t.lead}</p>
+    <ul class="finder-options" role="list">
+      {t.options.map((o) => (
+        <li><a class="opt" href={`#finder-${o.id}`} data-id={o.id}>{o.label}</a></li>
+      ))}
+    </ul>
+    <div class="finder-results" aria-live="polite">
+      {t.options.map((o) => {
+        const s = serviceByKey(o.service as any);
+        const c = o.case ? caseByKey(o.case) : null;
+        return (
+          <div class="result" id={`finder-${o.id}`} data-id={o.id}>
+            <p class="result-q">{o.label}</p>
+            <p class="result-service">{t.resultFor}: <a href={href(serviceSlugs[s.key][lang])}>{s.text[lang].name}</a></p>
+            {c && <p class="result-case">{t.related}: <a href={href(casesBase + c.slugs[lang])}>{c.text[lang].title}</a></p>}
+            <p class="result-note">{t.confirm}</p>
+            <div class="result-actions">
+              <a class="btn btn-solid" href={`tel:${company.phoneTel.value}`}>{t.call} {company.phone.value}</a>
+              <a class="btn btn-line" href={`${contact}?issue=${o.id}#gedimas`}>{t.send}</a>
+              <button type="button" class="btn-quiet reset">{t.reset}</button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.finder');
+  if (root) {
+    const opts = [...root.querySelectorAll<HTMLAnchorElement>('.opt')];
+    const results = [...root.querySelectorAll<HTMLElement>('.result')];
+    const list = root.querySelector<HTMLElement>('.finder-options')!;
+    const show = (id: string | null) => {
+      results.forEach((r) => (r.hidden = r.dataset.id !== id));
+      opts.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.id === id)));
+      list.hidden = id !== null;
+      if (id) results.find((r) => r.dataset.id === id)!.querySelector<HTMLElement>('a')!.focus({ preventScroll: true });
+      else opts[0].focus({ preventScroll: true });
+    };
+    root.classList.add('on');
+    results.forEach((r) => (r.hidden = true));
+    opts.forEach((o) => o.addEventListener('click', (e) => { e.preventDefault(); show(o.dataset.id!); }));
+    root.querySelectorAll('.reset').forEach((b) => b.addEventListener('click', () => show(null)));
+  }
+</script>

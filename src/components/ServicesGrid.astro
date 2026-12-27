@@ -1,0 +1,31 @@
+---
+import { services } from '../content/services';
+import { ui } from '../content/ui';
+import { href, serviceSlugs, type Lang } from '../lib/site';
+const { lang, tone = 2, heading = true } = Astro.props as { lang: Lang; tone?: number; heading?: boolean };
+const t = ui[lang].services;
+const core = services.filter((s) => s.key !== 'emergency');
+const emergency = services.find((s) => s.key === 'emergency')!;
+---
+<section class={`band tone-${tone}`} id="paslaugos">
+  <div class="wrap">
+    {heading && <h2>{t.h2}</h2>}
+    {heading && <p class="lead">{t.lead}</p>}
+    <ul class="svc-grid">
+      {core.map((s) => (
+        <li class={`svc svc-${s.key}`}>
+          <h3><a href={href(serviceSlugs[s.key][lang])}>{s.text[lang].name}</a></h3>
+          <p>{s.text[lang].short}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="svc-emergency" href={href(serviceSlugs.emergency[lang])}>
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="svc-e-text">
+        <strong>{emergency.text[lang].name}</strong>
+        <span>{emergency.text[lang].short}</span>
+      </span>
+      <span class="svc-e-kicker">{t.emergencyKicker}</span>
+    </a>
+  </div>
+</section>

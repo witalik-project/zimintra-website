@@ -1,0 +1,6 @@
+---
+import { isTestBuild, type Lang } from '../lib/site';
+import { ui } from '../content/ui';
+const { lang = 'lt' } = Astro.props as { lang?: Lang };
+---
+{isTestBuild ? <span class="unconf" title={ui[lang].unconfirmed}><slot /><span class="unconf-tag">{ui[lang].unconfirmed}</span></span> : <slot />}

@@ -1,0 +1,19 @@
+---
+import { company } from '../content/company';
+import { ui } from '../content/ui';
+import Unconf from './Unconf.astro';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].contact;
+---
+<dl class="contact-card">
+  <dt>{t.owner}</dt>
+  <dd><strong>{company.ownerName.value}</strong>, <Unconf lang={lang}>{company.ownerTitle.value[lang]}</Unconf></dd>
+  <dt>{t.phone}</dt>
+  <dd><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><span class="fine">{t.available}</span></dd>
+  <dt>{t.email}</dt>
+  <dd>
+    <a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a><br />
+    <Unconf lang={lang}><a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></Unconf> <span class="fine">({t.general})</span>
+  </dd>
+</dl>

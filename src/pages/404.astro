@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site';
+import { ui } from '../content/ui';
+import { company } from '../content/company';
+---
+<Base lang="lt" title="Puslapio nerasta | Zimintra" description="Puslapio nerasta." paths={{ lt: '/404', en: '/404' }} noindex>
+  <section class="band tone-0 page-hero"><div class="wrap">
+    <h1>{ui.lt.notFound.h}</h1>
+    <p class="lead">{ui.lt.notFound.p}</p>
+    <p><a class="btn btn-solid" href={href('/')}>{ui.lt.notFound.link}</a> <a class="btn btn-line" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
+    <p class="fine"><a href={href('/en/')}>{ui.en.notFound.h}. {ui.en.notFound.link}</a></p>
+  </div></section>
+</Base>

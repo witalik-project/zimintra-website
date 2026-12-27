@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CaseStepper from '../components/CaseStepper.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { services, serviceByKey } from '../content/services';
+import { ui } from '../content/ui';
+import { href, routes, serviceSlugs, type Lang, type ServiceKey } from '../lib/site';
+const { lang, serviceKey } = Astro.props as { lang: Lang; serviceKey: ServiceKey };
+const s = serviceByKey(serviceKey);
+const t = s.text[lang];
+const copy = {
+  lt: { when: 'Kada to reikia', does: 'Ką darome', who: 'Kam tinka', faq: 'Dažni klausimai', related: 'Susijęs atvejis', other: 'Kitos paslaugos', form: 'Užklausa šiai paslaugai' },
+  en: { when: 'When you need it', does: 'What we do', who: 'Who it is for', faq: 'Common questions', related: 'Related case', other: 'Other services', form: 'Request this service' },
+}[lang];
+const crumbs = [{ name: ui[lang].nav.services, path: routes.services[lang] }, { name: t.name, path: serviceSlugs[serviceKey][lang] }];
+const paths = { lt: serviceSlugs[serviceKey].lt, en: serviceSlugs[serviceKey].en };
+---
+<Base lang={lang} title={t.title} description={t.description} paths={paths} crumbs={crumbs}>
+  <PageHero lang={lang} h1={t.h1} lead={t.intro} crumbs={[{ label: ui[lang].nav.services, to: routes.services[lang] }, { label: t.name }]} />
+  <section class="band tone-1">
+    <div class="wrap two-col">
+      <div>
+        <h2>{copy.when}</h2>
+        <ul class="ticks">{t.when.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{copy.does}</h2>
+        <ul class="ticks">{t.does.map((w) => <li>{w}</li>)}</ul>
+      </div>
+    </div>
+    <div class="wrap"><h2 class="h-small">{copy.who}</h2><p class="prose">{t.premises}</p></div>
+  </section>
+  {s.cases.length > 0 && (
+    <section class="band tone-3">
+      <div class="wrap">
+        <h2>{copy.related}</h2>
+        {s.cases.slice(0, serviceKey === 'emergency' ? 3 : 1).map((c) => <CaseStepper lang={lang} caseKey={c} />)}
+      </div>
+    </section>
+  )}
+  <section class="band tone-4">
+    <div class="wrap faq">
+      <h2>{copy.faq}</h2>
+      {t.faq.map((f) => (
+        <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </section>
+  <section class="band tone-5">
+    <div class="wrap">
+      <h2>{copy.other}</h2>
+      <ul class="link-list">
+        {services.filter((o) => o.key !== serviceKey).map((o) => <li><a href={href(serviceSlugs[o.key][lang])}>{o.text[lang].name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band tone-6">
+    <div class="wrap narrow">
+      <h2>{copy.form}</h2>
+      <RequestForm lang={lang} presetService={serviceKey} />
+    </div>
+  </section>
+</Base>

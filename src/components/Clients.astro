@@ -1,0 +1,32 @@
+---
+import { ui } from '../content/ui';
+import { priv } from '../lib/private';
+import Unconf from './Unconf.astro';
+import type { Lang } from '../lib/site';
+const { lang, tone = 4 } = Astro.props as { lang: Lang; tone?: number };
+const t = ui[lang].clients;
+const names = priv?.clients ?? null;
+const quote = priv ? (lang === 'lt' ? priv.testimonial.lt : priv.testimonial.en) : null;
+---
+<section class={`band tone-${tone}`} id="klientai">
+  <div class="wrap">
+    <h2>{t.h2}</h2>
+    <p class="lead">{t.lead}</p>
+    <ul class="client-wall" role="list">
+      {names
+        ? names.map((n) => <li><span>{n}</span></li>)
+        : Array.from({ length: 12 }, () => <li class="ph"><span aria-hidden="true"></span></li>)}
+    </ul>
+    {!names && <p class="fine"><Unconf lang={lang}>{t.placeholder}</Unconf></p>}
+    <figure class="quote">
+      {quote ? (
+        <>
+          <blockquote><p>{quote}</p></blockquote>
+          <figcaption>{priv!.testimonial.author}{lang === 'lt' && <span class="tr"> · {t.translated}</span>}</figcaption>
+        </>
+      ) : (
+        <blockquote><p><Unconf lang={lang}>{t.testimonialPlaceholder}</Unconf></p></blockquote>
+      )}
+    </figure>
+  </div>
+</section>

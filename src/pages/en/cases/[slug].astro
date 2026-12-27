@@ -1,0 +1,7 @@
+---
+import CasePage from '../../../templates/CasePage.astro';
+import { cases } from '../../../content/cases';
+export const getStaticPaths = () => cases.map((c) => ({ params: { slug: c.slugs.en }, props: { key: c.key } }));
+const { key } = Astro.props;
+---
+<CasePage lang="en" caseKey={key} />

@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { href, routes, type Lang } from '../lib/site';
+import { company } from '../content/company';
+import { ui } from '../content/ui';
+
+interface Props { lang: Lang; paths: { lt: string; en: string } }
+const { lang, paths } = Astro.props;
+const t = ui[lang];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  [t.nav.services, routes.services[lang]],
+  [t.nav.cases, routes.cases[lang]],
+  [t.nav.about, routes.about[lang]],
+  [t.nav.contact, routes.contact[lang]],
+] as const;
+const isHere = (to: string) => here === href(to).replace(/\/$/, '') || here.startsWith(href(to).replace(/\/$/, '') + '/');
+const menu = lang === 'lt' ? 'Meniu' : 'Menu';
+---
+<header class="site-header">
+  <a class="brand" href={href(routes.home[lang])} aria-label={lang === 'lt' ? 'Zimintra, pradžia' : 'Zimintra, home'}><Logo /></a>
+  <nav class="main-nav" aria-label="Main">
+    <ul class="nav-desktop">
+      {nav.map(([label, to]) => <li><a href={href(to)} aria-current={isHere(to) ? 'page' : undefined}>{label}</a></li>)}
+    </ul>
+    <details class="menu">
+      <summary><span class="burger" aria-hidden="true"></span><span class="sr-only">{menu}</span></summary>
+      <ul>
+        {nav.map(([label, to]) => <li><a href={href(to)} aria-current={isHere(to) ? 'page' : undefined}>{label}</a></li>)}
+        <li class="menu-lang"><a href={href(paths.lt)} hreflang="lt" lang="lt" aria-current={lang === 'lt' ? 'true' : undefined}>LT</a><a href={href(paths.en)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a></li>
+      </ul>
+    </details>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <a href={href(paths.lt)} hreflang="lt" lang="lt" aria-current={lang === 'lt' ? 'true' : undefined}>LT</a>
+    <a href={href(paths.en)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  </div>
+  <a class="phone" href={`tel:${company.phoneTel.value}`}>
+    <span class="live" aria-hidden="true"></span>
+    <span class="phone-num">{company.phone.value}</span>
+    <span class="phone-247" aria-hidden="true">24/7</span>
+    <svg class="phone-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">24/7</span>
+  </a>
+</header>

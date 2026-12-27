@@ -1,0 +1,12 @@
+---
+import { href, type Lang } from '../lib/site';
+import { ui } from '../content/ui';
+type Crumb = { label: string; to?: string };
+const { lang, items, home } = Astro.props as { lang: Lang; items: Crumb[]; home: string };
+const all: Crumb[] = [{ label: ui[lang].home, to: home }, ...items];
+---
+<nav class="crumbs" aria-label={ui[lang].breadcrumb}>
+  <ol>
+    {all.map((c, i) => <li>{c.to && i < all.length - 1 ? <a href={href(c.to)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+  </ol>
+</nav>

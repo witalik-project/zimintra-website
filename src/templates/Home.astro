@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AirHero from '../components/AirHero.astro';
+import BlueprintHero from '../components/BlueprintHero.astro';
+import StreamsHero from '../components/StreamsHero.astro';
+import VariantSwitch from '../components/VariantSwitch.astro';
+import FaultFinder from '../components/FaultFinder.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import CasesHome from '../components/CasesHome.astro';
+import Clients from '../components/Clients.astro';
+import Why from '../components/Why.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { routes, type Lang } from '../lib/site';
+const { lang, variant = 'a' } = Astro.props as { lang: Lang; variant?: 'a' | 'b' | 'c' | 'd' };
+const meta = {
+  lt: { title: 'Vėdinimo, kondicionavimo ir šaldymo sistemų priežiūra | Zimintra', description: 'Valome, prižiūrime ir remontuojame vėdinimo, oro kondicionavimo ir šaldymo sistemas visose Baltijos šalyse. Avariniai iškvietimai visą parą.' },
+  en: { title: 'Ventilation, air conditioning and refrigeration service | Zimintra', description: 'We clean, maintain and repair ventilation, air conditioning and refrigeration systems across the Baltics. Emergency call-outs 24/7.' },
+}[lang];
+---
+<Base lang={lang} title={variant === 'a' ? meta.title : `${meta.title} (${variant.toUpperCase()})`} description={variant === 'a' ? meta.description : `${meta.description} Variant ${variant.toUpperCase()}.`} paths={variant === 'a' ? routes.home : { lt: `/varianti/${variant}`, en: `/varianti/${variant}` }} home={variant === 'a'} noindex={variant !== 'a'}>
+  <VariantSwitch current={variant} />
+  {variant === 'a' && <AirHero lang={lang} />}
+  {variant === 'b' && <BlueprintHero lang={lang} />}
+  {variant === 'c' && <StreamsHero lang={lang} />}
+  {variant === 'd' && <Hero lang={lang} />}
+  <FaultFinder lang={lang} tone={1} />
+  <ServicesGrid lang={lang} tone={2} />
+  <CasesHome lang={lang} tone={3} />
+  <Clients lang={lang} tone={4} />
+  <Why lang={lang} tone={5} />
+  <ContactSection lang={lang} tone={6} />
+</Base>

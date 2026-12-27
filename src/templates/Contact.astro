@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { routes, type Lang } from '../lib/site';
+import { ui } from '../content/ui';
+const { lang } = Astro.props as { lang: Lang };
+const m = {
+  lt: { title: 'Kontaktai ir užklausa: pranešti apie gedimą | Zimintra', description: 'Skambinkite +370 611 11584 visą parą arba pateikite užklausą: pranešti apie gedimą ar gauti pasiūlymą vėdinimo, kondicionavimo ir šaldymo sistemoms.', h1: 'Kontaktai ir užklausa', lead: 'Jei gedimas dabar, skambinkite. Tai greičiausia. Kitu atveju pasirinkite užklausos tipą.' },
+  en: { title: 'Contact and request: report a fault | Zimintra', description: 'Call +370 611 11584 around the clock or send a request: report a fault or ask for a quote for ventilation, air conditioning and refrigeration systems.', h1: 'Contact and request', lead: 'If the fault is happening now, call. It is the fastest way. Otherwise choose the type of request.' },
+}[lang];
+const crumbs = [{ name: ui[lang].nav.contact, path: routes.contact[lang] }];
+---
+<Base lang={lang} title={m.title} description={m.description} paths={routes.contact} crumbs={crumbs}>
+  <PageHero lang={lang} h1={m.h1} lead={m.lead} crumbs={[{ label: ui[lang].nav.contact }]} />
+  <section class="band tone-6">
+    <div class="wrap contact-grid">
+      <ContactDetails lang={lang} />
+      <RequestForm lang={lang} />
+    </div>
+  </section>
+</Base>
