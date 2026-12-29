@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ServicesList from '../components/ServicesList.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { routes, type Lang } from '../lib/site';
+import { href, routes, type Lang } from '../lib/site';
 import { ui } from '../content/ui';
 const { lang } = Astro.props as { lang: Lang };
 const meta = {
@@ -14,7 +14,7 @@ const crumbs = [{ name: ui[lang].nav.services, path: routes.services[lang] }];
 <Base lang={lang} title={meta.title} description={meta.description} paths={routes.services} crumbs={crumbs}>
   <section class="band tone-0 page-hero compact">
     <div class="wrap">
-      <nav class="crumbs" aria-label={ui[lang].breadcrumb}><ol><li><a href={routes.home[lang]}>{ui[lang].home}</a></li><li><span aria-current="page">{ui[lang].nav.services}</span></li></ol></nav>
+      <nav class="crumbs" aria-label={ui[lang].breadcrumb}><ol><li><a href={href(routes.home[lang])}>{ui[lang].home}</a></li><li><span aria-current="page">{ui[lang].nav.services}</span></li></ol></nav>
       <h1>{ui[lang].services.h2}</h1>
       <p class="lead">{ui[lang].services.lead}</p>
     </div>
