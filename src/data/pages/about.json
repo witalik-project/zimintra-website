@@ -4,6 +4,7 @@
     "description": "MB „Zimintra“ – profesionalus vėdinimo, šaldymo ir oro kondicionavimo sistemų techninės priežiūros partneris visose Baltijos šalyse.",
     "h1": "Apie „Zimintrą“",
     "tagline": "Patikimas jūsų verslo techninės priežiūros partneris.",
+    "heroImage": "/uploads/IMG_0926.png",
     "p": [
       "MB „Zimintra“ – inžinerinių sistemų techninės priežiūros įmonė, specializuojanti vėdinimo, šaldymo ir oro kondicionavimo sistemų priežiūros, valymo, diagnostikos bei remonto srityse.",
       "Paslaugas teikiame verslo klientams Lietuvoje, Latvijoje ir Estijoje, siūlydami kompleksinius techninius sprendimus – nuo periodinės profilaktinės priežiūros iki sudėtingų gedimų šalinimo.",
@@ -96,14 +97,14 @@
     "geoText": "Suteikiame galimybę tarptautiniu mastu veikiančioms įmonėms turėti vieną techninės priežiūros partnerį visose Baltijos šalyse.",
     "ctaH": "Kurkime ilgalaikį bendradarbiavimą.",
     "ctaP": "Ieškote patikimo techninės priežiūros partnerio savo verslui? Susisiekite su mumis ir aptarkime jūsų poreikius.",
-    "ctaBtn": "Gauti pasiūlymą",
-    "heroImage": ""
+    "ctaBtn": "Gauti pasiūlymą"
   },
   "en": {
     "title": "About us – engineering systems maintenance | Zimintra",
     "description": "MB Zimintra is a professional technical maintenance partner for ventilation, refrigeration and air conditioning systems across the Baltic states.",
     "h1": "About Zimintra",
     "tagline": "A reliable maintenance partner for your business.",
+    "heroImage": "",
     "p": [
       "MB “Zimintra” is an engineering systems maintenance company specialising in the maintenance, cleaning, diagnostics and repair of ventilation, refrigeration and air conditioning systems.",
       "We serve business clients in Lithuania, Latvia and Estonia with complete technical solutions, from periodic preventive maintenance to solving complex faults.",
@@ -196,7 +197,6 @@
     "geoText": "We let international companies have a single maintenance partner in all the Baltic states.",
     "ctaH": "Let’s build a long-term partnership.",
     "ctaP": "Looking for a reliable maintenance partner for your business? Contact us and let’s discuss your needs.",
-    "ctaBtn": "Get a quote",
-    "heroImage": ""
+    "ctaBtn": "Get a quote"
   }
 }
