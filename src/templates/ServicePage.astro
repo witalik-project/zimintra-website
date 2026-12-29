@@ -34,7 +34,7 @@ const contact = href(routes.contact[lang]);
       {t.equipment.length > 0 && (
         <div class="eq">
           <h2>{t.equipmentTitle}</h2>
-          <ul class="eq-list">{t.equipment.map((e) => typeof e === 'string' ? <li>{e}</li> : <li><b>{e.name}</b><span>{e.text}</span></li>)}</ul>
+          <ul class="eq-list">{t.equipment.map((e) => <li><b>{e.name}</b>{e.text && <span>{e.text}</span>}</li>)}</ul>
           {s.fgas && <p class="fgas"><Icon name="shield" size={20} /><span><b>{u.svc.fgasTitle}</b> {u.svc.fgasText}</span></p>}
         </div>
       )}

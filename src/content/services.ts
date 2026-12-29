@@ -1,7 +1,7 @@
 import type { Lang, ServiceKey } from '../lib/site';
 
 export type Group = 'vent' | 'cool';
-export type Eq = string | { name: string; text: string };
+export type Eq = { name: string; text?: string };
 export type ServiceText = {
   name: string; formName: string; short: string; h1: string; seoTitle: string; seoDescription: string; keywords: string;
   intro: string[]; equipmentTitle: string; equipment: Eq[]; does: string[];

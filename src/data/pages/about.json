@@ -1,0 +1,176 @@
+{
+  "lt": {
+    "title": "Apie mus – inžinerinių sistemų priežiūra | Zimintra",
+    "description": "MB „Zimintra“ – profesionalus vėdinimo, šaldymo ir oro kondicionavimo sistemų techninės priežiūros partneris visose Baltijos šalyse.",
+    "h1": "Apie „Zimintrą“",
+    "tagline": "Patikimas jūsų verslo techninės priežiūros partneris.",
+    "p": [
+      "MB „Zimintra“ – inžinerinių sistemų techninės priežiūros įmonė, specializuojanti vėdinimo, šaldymo ir oro kondicionavimo sistemų priežiūros, valymo, diagnostikos bei remonto srityse.",
+      "Paslaugas teikiame verslo klientams Lietuvoje, Latvijoje ir Estijoje, siūlydami kompleksinius techninius sprendimus – nuo periodinės profilaktinės priežiūros iki sudėtingų gedimų šalinimo.",
+      "Mūsų darbo pagrindas – techninė kompetencija, atsakingas požiūris, operatyvus reagavimas ir individualių sprendimų paieška, atsižvelgiant į kiekvieno kliento veiklos specifiką."
+    ],
+    "closing": "Siekiame ne tik pašalinti gedimus, bet ir užtikrinti ilgalaikį įrangos patikimumą bei klientų veiklos tęstinumą.",
+    "whyH": "Kodėl „Zimintra“?",
+    "why": [
+      {
+        "icon": "shield",
+        "title": "Profesionali kompetencija",
+        "text": "Kvalifikuoti specialistai, turintys inžinerinių sistemų priežiūrai reikalingas žinias, praktinę patirtį ir sertifikatus."
+      },
+      {
+        "icon": "stack",
+        "title": "Kompleksinė techninė priežiūra",
+        "text": "Vėdinimo, šaldymo ir oro kondicionavimo sistemų aptarnavimas iš vieno techninės priežiūros partnerio."
+      },
+      {
+        "icon": "clock",
+        "title": "Avarinis servisas 24/7",
+        "text": "Operatyvi techninė pagalba sutrikus įrangos veikimui bet kuriuo paros metu."
+      },
+      {
+        "icon": "gear",
+        "title": "Individualūs techniniai sprendimai",
+        "text": "Ieškome efektyvių sprendimų net sudėtingiausių gedimų atvejais, atsižvelgdami į kliento veiklos poreikius."
+      },
+      {
+        "icon": "box",
+        "title": "Tarptautinis atsarginių dalių tiekimas",
+        "text": "Bendradarbiaujame su tiekėjais įvairiose šalyse, siekdami rasti tinkamus komponentus ir alternatyvas."
+      },
+      {
+        "icon": "calendar",
+        "title": "Ilgalaikis bendradarbiavimas",
+        "text": "Organizuojame periodinę techninę priežiūrą pagal įrangos specifiką ir kiekvieno verslo poreikius."
+      },
+      {
+        "icon": "clipboard",
+        "title": "Darbų dokumentavimas",
+        "text": "Atliktų darbų aktai, fotofiksacija ir techninės rekomendacijos pagal atliekamų darbų pobūdį."
+      },
+      {
+        "icon": "globe",
+        "title": "Veikla visose Baltijos šalyse",
+        "text": "Vienas techninės priežiūros partneris objektams Lietuvoje, Latvijoje ir Estijoje."
+      }
+    ],
+    "qualH": "Kvalifikacija ir sertifikatai",
+    "qualLead": "Profesinė kompetencija, nuolatinis kvalifikacijos tobulinimas ir atsakingas požiūris į atliekamus darbus – mūsų teikiamų paslaugų pagrindas.",
+    "qual": [
+      {
+        "icon": "shield",
+        "title": "F-dujų sertifikatas",
+        "text": "Sertifikuota įmonė, atliekanti darbus su fluorintomis šiltnamio efektą sukeliančiomis dujomis šaldymo ir oro kondicionavimo sistemose."
+      },
+      {
+        "icon": "award",
+        "title": "Ortakių valymo specialistų kvalifikacija",
+        "text": "Sertifikuota kompetencija profesionalaus ortakių ir vėdinimo sistemų valymo srityje."
+      },
+      {
+        "icon": "handshake",
+        "title": "ETS NORD atstovai Baltijos šalyse",
+        "text": "Techninė kompetencija ir profesionalūs sprendimai, susiję su ETS NORD vėdinimo sistemomis bei įranga."
+      }
+    ],
+    "forH": "Kam teikiame paslaugas?",
+    "forList": [
+      "Restoranams ir maitinimo įstaigoms",
+      "Prekybos centrams",
+      "Prekybos įmonėms",
+      "Komercinių pastatų valdytojams"
+    ],
+    "geoH": "Veiklos geografija",
+    "geoSub": "Vienas techninės priežiūros partneris visose Baltijos šalyse.",
+    "geoText": "Suteikiame galimybę tarptautiniu mastu veikiančioms įmonėms turėti vieną techninės priežiūros partnerį visose Baltijos šalyse.",
+    "ctaH": "Kurkime ilgalaikį bendradarbiavimą.",
+    "ctaP": "Ieškote patikimo techninės priežiūros partnerio savo verslui? Susisiekite su mumis ir aptarkime jūsų poreikius.",
+    "ctaBtn": "Gauti pasiūlymą"
+  },
+  "en": {
+    "title": "About us – engineering systems maintenance | Zimintra",
+    "description": "MB Zimintra is a professional technical maintenance partner for ventilation, refrigeration and air conditioning systems across the Baltic states.",
+    "h1": "About Zimintra",
+    "tagline": "A reliable maintenance partner for your business.",
+    "p": [
+      "MB “Zimintra” is an engineering systems maintenance company specialising in the maintenance, cleaning, diagnostics and repair of ventilation, refrigeration and air conditioning systems.",
+      "We serve business clients in Lithuania, Latvia and Estonia with complete technical solutions, from periodic preventive maintenance to solving complex faults.",
+      "Our work rests on technical competence, a responsible attitude, fast response and a search for individual solutions that fit each client’s operations."
+    ],
+    "closing": "We aim not only to fix faults but to ensure long-term equipment reliability and business continuity for our clients.",
+    "whyH": "Why Zimintra?",
+    "why": [
+      {
+        "icon": "shield",
+        "title": "Professional competence",
+        "text": "Qualified specialists with the knowledge, practical experience and certificates needed for maintaining engineering systems."
+      },
+      {
+        "icon": "stack",
+        "title": "Complete maintenance",
+        "text": "Servicing of ventilation, refrigeration and air conditioning systems from a single maintenance partner."
+      },
+      {
+        "icon": "clock",
+        "title": "Emergency service 24/7",
+        "text": "Fast technical help when equipment stops working at any time of day."
+      },
+      {
+        "icon": "gear",
+        "title": "Tailored technical solutions",
+        "text": "We look for effective solutions even for the most complex faults, taking your operations into account."
+      },
+      {
+        "icon": "box",
+        "title": "International spare parts supply",
+        "text": "We work with suppliers in various countries to find suitable components and alternatives."
+      },
+      {
+        "icon": "calendar",
+        "title": "Long-term cooperation",
+        "text": "We organise periodic maintenance to suit the equipment and the needs of each business."
+      },
+      {
+        "icon": "clipboard",
+        "title": "Documented work",
+        "text": "Work reports, photo records and technical recommendations, depending on the work done."
+      },
+      {
+        "icon": "globe",
+        "title": "Across all the Baltic states",
+        "text": "One maintenance partner for sites in Lithuania, Latvia and Estonia."
+      }
+    ],
+    "qualH": "Qualifications and certificates",
+    "qualLead": "Professional competence, continuous training and a responsible attitude to our work are the foundation of our services.",
+    "qual": [
+      {
+        "icon": "shield",
+        "title": "F-gas certificate",
+        "text": "A certified company carrying out work with fluorinated greenhouse gases in refrigeration and air conditioning systems."
+      },
+      {
+        "icon": "award",
+        "title": "Duct cleaning specialist qualification",
+        "text": "Certified competence in professional cleaning of ducts and ventilation systems."
+      },
+      {
+        "icon": "handshake",
+        "title": "ETS NORD representatives in the Baltics",
+        "text": "Technical competence and professional solutions for ETS NORD ventilation systems and equipment."
+      }
+    ],
+    "forH": "Who we serve",
+    "forList": [
+      "Restaurants and catering venues",
+      "Shopping centres",
+      "Retail companies",
+      "Commercial building managers"
+    ],
+    "geoH": "Where we work",
+    "geoSub": "One maintenance partner across the Baltic states.",
+    "geoText": "We let international companies have a single maintenance partner in all the Baltic states.",
+    "ctaH": "Let’s build a long-term partnership.",
+    "ctaP": "Looking for a reliable maintenance partner for your business? Contact us and let’s discuss your needs.",
+    "ctaBtn": "Get a quote"
+  }
+}

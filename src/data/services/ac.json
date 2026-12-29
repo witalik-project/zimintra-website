@@ -27,10 +27,18 @@
     ],
     "equipmentTitle": "Aptarnaujama įranga",
     "equipment": [
-      "Kasetiniai kondicionieriai",
-      "Kanaliniai kondicionieriai",
-      "VRF / VRV sistemos",
-      "Split ir Multi-Split sistemos"
+      {
+        "name": "Kasetiniai kondicionieriai"
+      },
+      {
+        "name": "Kanaliniai kondicionieriai"
+      },
+      {
+        "name": "VRF / VRV sistemos"
+      },
+      {
+        "name": "Split ir Multi-Split sistemos"
+      }
     ],
     "does": [
       "Oro kondicionavimo sistemų diagnostika",
@@ -84,10 +92,18 @@
     ],
     "equipmentTitle": "Equipment we service",
     "equipment": [
-      "Cassette air conditioners",
-      "Ducted air conditioners",
-      "VRF / VRV systems",
-      "Split and multi-split systems"
+      {
+        "name": "Cassette air conditioners"
+      },
+      {
+        "name": "Ducted air conditioners"
+      },
+      {
+        "name": "VRF / VRV systems"
+      },
+      {
+        "name": "Split and multi-split systems"
+      }
     ],
     "does": [
       "Air conditioning system diagnostics",

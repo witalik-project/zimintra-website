@@ -2,7 +2,6 @@ backend:
   name: github
   repo: witalik-project/zimintra-website
   branch: main
-  # base_url: https://<oauth-proxy>   # needed once, see docs
 media_folder: public/uploads
 public_folder: /uploads
 locale: lt
@@ -52,6 +51,7 @@ collections:
           - { name: keywords, label: Raktažodžiai, widget: string }
           - { name: intro, label: Įvadas (pastraipos), widget: list }
           - { name: equipmentTitle, label: Įrangos skyriaus antraštė, widget: string, required: false }
+          - { name: equipment, label: Aptarnaujama įranga, widget: list, required: false, fields: [{ name: name, label: Pavadinimas, widget: string }, { name: text, label: Aprašas, widget: text, required: false }] }
           - { name: does, label: Atliekami darbai, widget: list }
           - { name: whenTitle, label: „Kada reikalinga“ antraštė, widget: string }
           - { name: when, label: Požymiai, widget: list, fields: [{ name: icon, label: Ikona, widget: string }, { name: text, label: Tekstas, widget: string }] }
@@ -62,3 +62,95 @@ collections:
           - { name: quoteButton, label: Viršutinis mygtukas, widget: string }
           - { name: ctaButton, label: Apatinis mygtukas, widget: string }
       - { name: en, label: English, widget: object, fields: *t }
+  - name: pages
+    label: Puslapių tekstai
+    files:
+      - name: home
+        label: Pagrindinis puslapis (3D antraštė ir sekcijos)
+        file: src/data/pages/home.json
+        format: json
+        fields:
+          - name: lt
+            label: Lietuviškai
+            widget: object
+            fields: &home
+              - { name: h1, label: Pagrindinė antraštė, widget: string }
+              - { name: lede, label: Paantraštė, widget: text }
+              - { name: quote, label: Mygtukas „Gauti pasiūlymą“, widget: string }
+              - { name: call, label: Mygtukas „Skambinti“, widget: string }
+              - { name: report, label: Mygtukas „Pranešti apie gedimą“, widget: string }
+              - { name: servicesH2, label: Paslaugų sekcijos antraštė, widget: string }
+              - { name: servicesLead, label: Paslaugų sekcijos tekstas, widget: text }
+              - { name: mapH2, label: Žemėlapio antraštė, widget: string }
+              - { name: mapLead, label: Žemėlapio tekstas, widget: text }
+              - { name: contactH2, label: „Susisiekime“ antraštė, widget: string }
+              - { name: contactLead, label: „Susisiekime“ tekstas, widget: text }
+              - { name: more, label: Nuorodos tekstas, widget: string }
+              - { name: prev, label: Mygtukas „Ankstesnis“, widget: string }
+              - { name: next, label: Mygtukas „Kitas“, widget: string }
+              - { name: steps, label: Etapų žyma, widget: string }
+              - { name: sim, label: Pastaba „Iliustracinė simuliacija“, widget: string }
+              - { name: sceneLabel, label: 3D iliustracijos pavadinimas, widget: string }
+              - { name: temp, label: Žyma „Temperatūra“, widget: string }
+              - name: vent
+                label: Vėdinimo šaka
+                widget: object
+                fields: &branch
+                  - { name: tab, label: Skirtuko pavadinimas, widget: string }
+                  - { name: tabNote, label: Skirtuko pastaba, widget: string }
+                  - { name: sw, label: Jungiklio tekstas, widget: string }
+                  - name: stages
+                    label: Etapai
+                    widget: list
+                    fields:
+                      - { name: name, label: Pavadinimas, widget: string }
+                      - { name: text, label: Tekstas, widget: text }
+                      - { name: cons, label: Kas nutinka sustojus, widget: string }
+                      - { name: service, label: Susieta paslauga (raktas), widget: string }
+                      - { name: anchor, label: Techninis, widget: hidden, required: false }
+                      - { name: t, label: Techninis, widget: hidden, required: false }
+              - { name: cool, label: Šaldymo šaka, widget: object, fields: *branch }
+          - { name: en, label: English, widget: object, fields: *home }
+      - name: about
+        label: Apie mus
+        file: src/data/pages/about.json
+        format: json
+        fields:
+          - name: lt
+            label: Lietuviškai
+            widget: object
+            fields: &about
+              - { name: title, label: SEO title, widget: string }
+              - { name: description, label: SEO description, widget: text }
+              - { name: h1, label: H1, widget: string }
+              - { name: tagline, label: Paantraštė, widget: string }
+              - { name: p, label: Pastraipos, widget: list }
+              - { name: closing, label: Paryškinta pabaiga, widget: text }
+              - { name: whyH, label: „Kodėl“ antraštė, widget: string }
+              - { name: why, label: „Kodėl“ kortelės, widget: list, fields: &card [{ name: icon, label: Ikona, widget: string }, { name: title, label: Pavadinimas, widget: string }, { name: text, label: Tekstas, widget: text }] }
+              - { name: qualH, label: Kvalifikacijos antraštė, widget: string }
+              - { name: qualLead, label: Kvalifikacijos įvadas, widget: text }
+              - { name: qual, label: Sertifikatai, widget: list, fields: *card }
+              - { name: forH, label: „Kam teikiame“ antraštė, widget: string }
+              - { name: forList, label: Sektoriai, widget: list }
+              - { name: geoH, label: Geografijos antraštė, widget: string }
+              - { name: geoSub, label: Geografijos paantraštė, widget: string }
+              - { name: geoText, label: Geografijos tekstas, widget: text }
+              - { name: ctaH, label: Kvietimo antraštė, widget: string }
+              - { name: ctaP, label: Kvietimo tekstas, widget: text }
+              - { name: ctaBtn, label: Kvietimo mygtukas, widget: string }
+          - { name: en, label: English, widget: object, fields: *about }
+      - name: contact
+        label: Kontaktų puslapis
+        file: src/data/pages/contact.json
+        format: json
+        fields:
+          - name: lt
+            label: Lietuviškai
+            widget: object
+            fields: &contact
+              - { name: title, label: SEO title, widget: string }
+              - { name: description, label: SEO description, widget: text }
+              - { name: h1, label: H1, widget: string }
+              - { name: lead, label: Įvadas, widget: text }
+          - { name: en, label: English, widget: object, fields: *contact }

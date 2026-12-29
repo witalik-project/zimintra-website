@@ -27,9 +27,15 @@
     ],
     "equipmentTitle": "Aptarnaujama įranga",
     "equipment": [
-      "Vertikalūs šaldikliai",
-      "Horizontalūs šaldikliai",
-      "Po stalviršiu montuojami šaldikliai"
+      {
+        "name": "Vertikalūs šaldikliai"
+      },
+      {
+        "name": "Horizontalūs šaldikliai"
+      },
+      {
+        "name": "Po stalviršiu montuojami šaldikliai"
+      }
     ],
     "does": [
       "Šaldiklių ir šaldymo kontūrų diagnostika",
@@ -82,9 +88,15 @@
     ],
     "equipmentTitle": "Equipment we service",
     "equipment": [
-      "Upright freezers",
-      "Chest freezers",
-      "Under-counter freezers"
+      {
+        "name": "Upright freezers"
+      },
+      {
+        "name": "Chest freezers"
+      },
+      {
+        "name": "Under-counter freezers"
+      }
     ],
     "does": [
       "Diagnostics of freezers and refrigeration circuits",

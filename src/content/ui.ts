@@ -1,9 +1,12 @@
 import type { Lang } from '../lib/site';
+import home from '../data/pages/home.json';
+import about from '../data/pages/about.json';
+import contactPage from '../data/pages/contact.json';
 
 const errorsLt = { contact: 'Įveskite telefono numerį arba el. paštą.', phone: 'Įveskite telefono numerį.', email: 'Įveskite teisingą el. paštą.', message: 'Aprašykite savo užklausą.', address: 'Nurodykite objekto adresą.', equipment: 'Pasirinkite įrangą.', summary: 'Pataisykite pažymėtus laukus.', file: 'Failas per didelis arba netinkamo tipo (iki 10 MB, iki 5 failų).' };
 const errorsEn = { contact: 'Enter a phone number or an email.', phone: 'Enter a phone number.', email: 'Enter a valid email.', message: 'Describe your request.', address: 'Enter the site address.', equipment: 'Choose the equipment.', summary: 'Fix the marked fields.', file: 'File too large or not allowed (up to 10 MB, up to 5 files).' };
 
-export const ui = {
+const base = {
   lt: {
     home: 'Pradžia',
     nav: { services: 'Paslaugos', about: 'Apie mus', contact: 'Kontaktai' },
@@ -29,19 +32,6 @@ export const ui = {
       labels: { service: 'Paslauga', company: 'Įmonė', person: 'Kontaktinis asmuo', email: 'El. paštas', phone: 'Telefonas', country: 'Šalis', equipment: 'Įranga', address: 'Adresas', message: 'Aprašymas' },
     },
     consent: { h: 'Slapukų nustatymai', p: 'Naudojame būtinus slapukus svetainės veikimui užtikrinti. Jums sutikus, naudojame analitikos ir rinkodaros slapukus svetainės tobulinimui bei reklamos efektyvumo vertinimui.', reject: 'Atmesti nebūtinus', accept: 'Priimti visus', custom: 'Individualūs nustatymai', save: 'Išsaugoti pasirinkimą', necessary: 'Būtini (visada įjungti)', analytics: 'Analitikos', marketing: 'Rinkodaros ir reklamos' },
-    about: {
-      title: 'Apie mus – inžinerinių sistemų priežiūra | Zimintra', description: 'MB „Zimintra“ – profesionalus vėdinimo, šaldymo ir oro kondicionavimo sistemų techninės priežiūros partneris visose Baltijos šalyse.', h1: 'Apie „Zimintrą“', tagline: 'Patikimas jūsų verslo techninės priežiūros partneris.',
-      p: ['MB „Zimintra“ – inžinerinių sistemų techninės priežiūros įmonė, specializuojanti vėdinimo, šaldymo ir oro kondicionavimo sistemų priežiūros, valymo, diagnostikos bei remonto srityse.', 'Paslaugas teikiame verslo klientams Lietuvoje, Latvijoje ir Estijoje, siūlydami kompleksinius techninius sprendimus – nuo periodinės profilaktinės priežiūros iki sudėtingų gedimų šalinimo.', 'Mūsų darbo pagrindas – techninė kompetencija, atsakingas požiūris, operatyvus reagavimas ir individualių sprendimų paieška, atsižvelgiant į kiekvieno kliento veiklos specifiką.'],
-      closing: 'Siekiame ne tik pašalinti gedimus, bet ir užtikrinti ilgalaikį įrangos patikimumą bei klientų veiklos tęstinumą.',
-      whyH: 'Kodėl „Zimintra“?',
-      why: [['shield', 'Profesionali kompetencija', 'Kvalifikuoti specialistai, turintys inžinerinių sistemų priežiūrai reikalingas žinias, praktinę patirtį ir sertifikatus.'], ['stack', 'Kompleksinė techninė priežiūra', 'Vėdinimo, šaldymo ir oro kondicionavimo sistemų aptarnavimas iš vieno techninės priežiūros partnerio.'], ['clock', 'Avarinis servisas 24/7', 'Operatyvi techninė pagalba sutrikus įrangos veikimui bet kuriuo paros metu.'], ['gear', 'Individualūs techniniai sprendimai', 'Ieškome efektyvių sprendimų net sudėtingiausių gedimų atvejais, atsižvelgdami į kliento veiklos poreikius.'], ['box', 'Tarptautinis atsarginių dalių tiekimas', 'Bendradarbiaujame su tiekėjais įvairiose šalyse, siekdami rasti tinkamus komponentus ir alternatyvas.'], ['calendar', 'Ilgalaikis bendradarbiavimas', 'Organizuojame periodinę techninę priežiūrą pagal įrangos specifiką ir kiekvieno verslo poreikius.'], ['clipboard', 'Darbų dokumentavimas', 'Atliktų darbų aktai, fotofiksacija ir techninės rekomendacijos pagal atliekamų darbų pobūdį.'], ['globe', 'Veikla visose Baltijos šalyse', 'Vienas techninės priežiūros partneris objektams Lietuvoje, Latvijoje ir Estijoje.']],
-      qualH: 'Kvalifikacija ir sertifikatai', qualLead: 'Profesinė kompetencija, nuolatinis kvalifikacijos tobulinimas ir atsakingas požiūris į atliekamus darbus – mūsų teikiamų paslaugų pagrindas.',
-      qual: [['shield', 'F-dujų sertifikatas', 'Sertifikuota įmonė, atliekanti darbus su fluorintomis šiltnamio efektą sukeliančiomis dujomis šaldymo ir oro kondicionavimo sistemose.'], ['award', 'Ortakių valymo specialistų kvalifikacija', 'Sertifikuota kompetencija profesionalaus ortakių ir vėdinimo sistemų valymo srityje.'], ['handshake', 'ETS NORD atstovai Baltijos šalyse', 'Techninė kompetencija ir profesionalūs sprendimai, susiję su ETS NORD vėdinimo sistemomis bei įranga.']],
-      forH: 'Kam teikiame paslaugas?', forList: ['Restoranams ir maitinimo įstaigoms', 'Prekybos centrams', 'Prekybos įmonėms', 'Komercinių pastatų valdytojams'],
-      geoH: 'Veiklos geografija', geoSub: 'Vienas techninės priežiūros partneris visose Baltijos šalyse.', geoText: 'Suteikiame galimybę tarptautiniu mastu veikiančioms įmonėms turėti vieną techninės priežiūros partnerį visose Baltijos šalyse.',
-      ctaH: 'Kurkime ilgalaikį bendradarbiavimą.', ctaP: 'Ieškote patikimo techninės priežiūros partnerio savo verslui? Susisiekite su mumis ir aptarkime jūsų poreikius.', ctaBtn: 'Gauti pasiūlymą',
-    },
-    contactPage: { title: 'Kontaktai – techninė priežiūra ir avarinis servisas | Zimintra', description: 'Susisiekite su MB „Zimintra“ dėl vėdinimo, šaldymo ir oro kondicionavimo sistemų priežiūros, remonto ar avarinio serviso Baltijos šalyse.', h1: 'Kontaktai', lead: 'Reikalinga techninė priežiūra, įrangos remontas ar ilgalaikis aptarnavimas? Susisiekite su mumis.' },
     breadcrumb: 'Naršymo kelias',
     skip: 'Pereiti prie turinio',
     notFound: { h: 'Puslapio nerasta', p: 'Tokio adreso nėra. Grįžkite į pradžią arba skambinkite.', link: 'Į pradžią' },
@@ -71,21 +61,18 @@ export const ui = {
       labels: { service: 'Service', company: 'Company', person: 'Contact person', email: 'Email', phone: 'Phone', country: 'Country', equipment: 'Equipment', address: 'Address', message: 'Description' },
     },
     consent: { h: 'Cookie settings', p: 'We use necessary cookies to make the website work. With your consent we also use analytics and marketing cookies to improve the site and measure advertising.', reject: 'Reject non-essential', accept: 'Accept all', custom: 'Customise', save: 'Save choice', necessary: 'Necessary (always on)', analytics: 'Analytics', marketing: 'Marketing and advertising' },
-    about: {
-      title: 'About us – engineering systems maintenance | Zimintra', description: 'MB Zimintra is a professional technical maintenance partner for ventilation, refrigeration and air conditioning systems across the Baltic states.', h1: 'About Zimintra', tagline: 'A reliable maintenance partner for your business.',
-      p: ['MB “Zimintra” is an engineering systems maintenance company specialising in the maintenance, cleaning, diagnostics and repair of ventilation, refrigeration and air conditioning systems.', 'We serve business clients in Lithuania, Latvia and Estonia with complete technical solutions, from periodic preventive maintenance to solving complex faults.', 'Our work rests on technical competence, a responsible attitude, fast response and a search for individual solutions that fit each client’s operations.'],
-      closing: 'We aim not only to fix faults but to ensure long-term equipment reliability and business continuity for our clients.',
-      whyH: 'Why Zimintra?',
-      why: [['shield', 'Professional competence', 'Qualified specialists with the knowledge, practical experience and certificates needed for maintaining engineering systems.'], ['stack', 'Complete maintenance', 'Servicing of ventilation, refrigeration and air conditioning systems from a single maintenance partner.'], ['clock', 'Emergency service 24/7', 'Fast technical help when equipment stops working at any time of day.'], ['gear', 'Tailored technical solutions', 'We look for effective solutions even for the most complex faults, taking your operations into account.'], ['box', 'International spare parts supply', 'We work with suppliers in various countries to find suitable components and alternatives.'], ['calendar', 'Long-term cooperation', 'We organise periodic maintenance to suit the equipment and the needs of each business.'], ['clipboard', 'Documented work', 'Work reports, photo records and technical recommendations, depending on the work done.'], ['globe', 'Across all the Baltic states', 'One maintenance partner for sites in Lithuania, Latvia and Estonia.']],
-      qualH: 'Qualifications and certificates', qualLead: 'Professional competence, continuous training and a responsible attitude to our work are the foundation of our services.',
-      qual: [['shield', 'F-gas certificate', 'A certified company carrying out work with fluorinated greenhouse gases in refrigeration and air conditioning systems.'], ['award', 'Duct cleaning specialist qualification', 'Certified competence in professional cleaning of ducts and ventilation systems.'], ['handshake', 'ETS NORD representatives in the Baltics', 'Technical competence and professional solutions for ETS NORD ventilation systems and equipment.']],
-      forH: 'Who we serve', forList: ['Restaurants and catering venues', 'Shopping centres', 'Retail companies', 'Commercial building managers'],
-      geoH: 'Where we work', geoSub: 'One maintenance partner across the Baltic states.', geoText: 'We let international companies have a single maintenance partner in all the Baltic states.',
-      ctaH: 'Let’s build a long-term partnership.', ctaP: 'Looking for a reliable maintenance partner for your business? Contact us and let’s discuss your needs.', ctaBtn: 'Get a quote',
-    },
-    contactPage: { title: 'Contact – maintenance and emergency service | Zimintra', description: 'Contact MB Zimintra about maintenance, repair or emergency service of ventilation, refrigeration and air conditioning systems in the Baltic states.', h1: 'Contact', lead: 'Need maintenance, an equipment repair or a long-term service agreement? Get in touch.' },
     breadcrumb: 'Breadcrumb',
     skip: 'Skip to content',
     notFound: { h: 'Page not found', p: 'There is no such address. Go back to the start or call us.', link: 'Back to start' },
   },
 } satisfies Record<Lang, unknown>;
+
+const compose = (l: Lang) => ({
+  ...base[l],
+  services: { ...base[l].services, h2: home[l].servicesH2, lead: home[l].servicesLead },
+  map: { ...base[l].map, h2: home[l].mapH2, lead: home[l].mapLead },
+  contact: { ...base[l].contact, h2: home[l].contactH2, lead: home[l].contactLead },
+  about: about[l],
+  contactPage: contactPage[l],
+});
+export const ui = { lt: compose('lt'), en: compose('en') };

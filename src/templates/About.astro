@@ -29,7 +29,7 @@ const forIcons = ['wind', 'stack', 'box', 'gear'];
     <div class="wrap">
       <h2>{m.whyH}</h2>
       <ul class="why-grid">
-        {m.why.map(([ic, h, p]) => <li><Icon name={ic} /><h3>{h}</h3><p>{p}</p></li>)}
+        {m.why.map((c) => <li><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.text}</p></li>)}
       </ul>
     </div>
   </section>
@@ -38,7 +38,7 @@ const forIcons = ['wind', 'stack', 'box', 'gear'];
       <h2>{m.qualH}</h2>
       <p class="lead">{m.qualLead}</p>
       <ul class="why-grid three">
-        {m.qual.map(([ic, h, p]) => <li><Icon name={ic} /><h3>{h}</h3><p>{p}</p></li>)}
+        {m.qual.map((c) => <li><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.text}</p></li>)}
       </ul>
     </div>
   </section>

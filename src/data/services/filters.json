@@ -28,9 +28,15 @@
     ],
     "equipmentTitle": "Aptarnaujami filtrų tipai",
     "equipment": [
-      "Riebalų filtrai",
-      "Aktyvintos anglies filtrai",
-      "Vėdinimo kamerų filtrai"
+      {
+        "name": "Riebalų filtrai"
+      },
+      {
+        "name": "Aktyvintos anglies filtrai"
+      },
+      {
+        "name": "Vėdinimo kamerų filtrai"
+      }
     ],
     "does": [
       "Filtrų būklės ir užterštumo vertinimas",
@@ -81,9 +87,15 @@
     ],
     "equipmentTitle": "Filter types we service",
     "equipment": [
-      "Grease filters",
-      "Activated carbon filters",
-      "Air handling unit filters"
+      {
+        "name": "Grease filters"
+      },
+      {
+        "name": "Activated carbon filters"
+      },
+      {
+        "name": "Air handling unit filters"
+      }
     ],
     "does": [
       "Assessment of filter condition and contamination",

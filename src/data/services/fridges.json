@@ -27,9 +27,15 @@
     ],
     "equipmentTitle": "Aptarnaujama įranga",
     "equipment": [
-      "Šaldymo spintos",
-      "Šaldymo stalai",
-      "Šaldymo vitrinos"
+      {
+        "name": "Šaldymo spintos"
+      },
+      {
+        "name": "Šaldymo stalai"
+      },
+      {
+        "name": "Šaldymo vitrinos"
+      }
     ],
     "does": [
       "Šaldymo įrangos diagnostika",
@@ -82,9 +88,15 @@
     ],
     "equipmentTitle": "Equipment we service",
     "equipment": [
-      "Refrigerated cabinets",
-      "Refrigerated counters",
-      "Refrigerated display cases"
+      {
+        "name": "Refrigerated cabinets"
+      },
+      {
+        "name": "Refrigerated counters"
+      },
+      {
+        "name": "Refrigerated display cases"
+      }
     ],
     "does": [
       "Refrigeration equipment diagnostics",
