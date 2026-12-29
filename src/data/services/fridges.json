@@ -1,0 +1,126 @@
+{
+  "key": "fridges",
+  "group": "cool",
+  "slug": {
+    "lt": "/paslaugos/saldytuvu-remontas",
+    "en": "/en/services/commercial-refrigerator-repair"
+  },
+  "related": [
+    "freezers",
+    "coldrooms"
+  ],
+  "fgas": true,
+  "fault": true,
+  "emergency": true,
+  "image": "",
+  "lt": {
+    "name": "Komerciniai šaldytuvai",
+    "formName": "Komercinių šaldytuvų priežiūra ir remontas",
+    "short": "Diagnostika, profilaktinė priežiūra ir remontas.",
+    "h1": "Komercinių šaldytuvų priežiūra ir remontas",
+    "seoTitle": "Komercinių šaldytuvų remontas ir priežiūra | Zimintra",
+    "seoDescription": "Komercinių šaldytuvų, šaldymo spintų ir stalų diagnostika, techninė priežiūra ir remontas restoranuose bei prekybos objektuose Baltijos šalyse.",
+    "keywords": "komercinių šaldytuvų remontas, šaldymo spintų remontas, šaldymo stalų remontas, šaldymo įrangos priežiūra",
+    "intro": [
+      "Atliekame profesionalios komercinės šaldymo įrangos diagnostiką, techninę priežiūrą ir remontą restoranuose, viešojo maitinimo įstaigose, prekybos centruose bei kituose verslo objektuose.",
+      "Padedame užtikrinti stabilų šaldymo įrangos veikimą, tinkamas produktų laikymo sąlygas ir sumažinti dėl įrangos gedimų patiriamų nuostolių riziką."
+    ],
+    "equipmentTitle": "Aptarnaujama įranga",
+    "equipment": [
+      "Šaldymo spintos",
+      "Šaldymo stalai",
+      "Šaldymo vitrinos"
+    ],
+    "does": [
+      "Šaldymo įrangos diagnostika",
+      "Profilaktinė techninė priežiūra",
+      "Kondensatorių ir garintuvų valymas",
+      "Šaltnešio nuotėkio diagnostika",
+      "Kompresorių ir ventiliatorių diagnostika bei keitimas",
+      "Temperatūros jutiklių ir valdiklių diagnostika",
+      "Šaldymo kontūro remontas",
+      "Susidėvėjusių komponentų keitimas",
+      "Įrangos veikimo patikrinimas po remonto"
+    ],
+    "whenTitle": "Kada reikalingas remontas?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "Nepalaikoma nustatyta temperatūra"
+      },
+      {
+        "icon": "power",
+        "text": "Įranga neįsijungia"
+      },
+      {
+        "icon": "sound",
+        "text": "Neįprastas triukšmas"
+      },
+      {
+        "icon": "alert",
+        "text": "Valdiklyje rodoma klaida"
+      }
+    ],
+    "whyTitle": "Patikimas šaldymas – mažesnė produkcijos nuostolių rizika",
+    "whyText": "Profilaktinė šaldymo įrangos priežiūra padeda laiku nustatyti techninius sutrikimus, išsaugoti įrangos efektyvumą ir sumažinti netikėtų gedimų bei produkcijos nuostolių riziką.",
+    "ctaTitle": "Sutriko šaldytuvo veikimas?",
+    "ctaText": "Kreipkitės dėl profesionalios diagnostikos ir remonto.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Commercial refrigerators",
+    "formName": "Commercial refrigerator maintenance and repair",
+    "short": "Diagnostics, preventive maintenance and repair.",
+    "h1": "Commercial refrigerator maintenance and repair",
+    "seoTitle": "Commercial refrigerator repair and maintenance | Zimintra",
+    "seoDescription": "Diagnostics, maintenance and repair of commercial refrigerators, cabinets and counters in restaurants and retail across the Baltic states.",
+    "keywords": "commercial refrigerator repair, refrigerated cabinet repair, refrigeration equipment maintenance",
+    "intro": [
+      "We diagnose, maintain and repair professional commercial refrigeration equipment in restaurants, catering venues, shopping centres and other business sites.",
+      "We help ensure stable operation, the right food storage conditions and a lower risk of losses caused by equipment faults."
+    ],
+    "equipmentTitle": "Equipment we service",
+    "equipment": [
+      "Refrigerated cabinets",
+      "Refrigerated counters",
+      "Refrigerated display cases"
+    ],
+    "does": [
+      "Refrigeration equipment diagnostics",
+      "Preventive maintenance",
+      "Cleaning of condensers and evaporators",
+      "Refrigerant leak diagnostics",
+      "Diagnostics and replacement of compressors and fans",
+      "Diagnostics of temperature sensors and controllers",
+      "Repair of the refrigeration circuit",
+      "Replacement of worn components",
+      "Operation check after repair"
+    ],
+    "whenTitle": "When is a repair needed?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "The set temperature is not held"
+      },
+      {
+        "icon": "power",
+        "text": "The equipment does not switch on"
+      },
+      {
+        "icon": "sound",
+        "text": "Unusual noise"
+      },
+      {
+        "icon": "alert",
+        "text": "The controller shows an error"
+      }
+    ],
+    "whyTitle": "Reliable cooling, lower risk of product losses",
+    "whyText": "Preventive maintenance of refrigeration equipment helps identify technical faults in time, keep the equipment efficient and reduce the risk of sudden breakdowns and product losses.",
+    "ctaTitle": "Is your refrigerator not working properly?",
+    "ctaText": "Contact us for professional diagnostics and repair.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "key": "filters",
+  "group": "vent",
+  "slug": {
+    "lt": "/paslaugos/filtru-keitimas",
+    "en": "/en/services/filter-replacement"
+  },
+  "related": [
+    "cleaning",
+    "ahu",
+    "ozonators"
+  ],
+  "fgas": false,
+  "fault": false,
+  "emergency": false,
+  "image": "",
+  "lt": {
+    "name": "Filtrų valymas ir keitimas",
+    "formName": "Filtrų valymas ir keitimas",
+    "short": "Filtrų parinkimas bei periodinė priežiūra.",
+    "h1": "Vėdinimo sistemų filtrų valymas ir keitimas",
+    "seoTitle": "Vėdinimo ir aktyvintos anglies filtrų keitimas | Zimintra",
+    "seoDescription": "Vėdinimo kamerų, riebalų ir aktyvintos anglies filtrų parinkimas, valymas, tiekimas bei keitimas visose Baltijos šalyse.",
+    "keywords": "vėdinimo filtrų keitimas, aktyvintos anglies filtrų keitimas, riebalų filtrų valymas, AHU filtrų keitimas",
+    "intro": [
+      "Atliekame komercinių vėdinimo sistemų filtrų priežiūrą, valymą, parinkimą ir keitimą pagal įrangos techninius reikalavimus bei eksploatacijos sąlygas.",
+      "Tinkamai prižiūrimi filtrai padeda palaikyti reikiamą oro srautą, sumažinti sistemos užterštumą ir apsaugoti kitus vėdinimo įrangos komponentus."
+    ],
+    "equipmentTitle": "Aptarnaujami filtrų tipai",
+    "equipment": [
+      "Riebalų filtrai",
+      "Aktyvintos anglies filtrai",
+      "Vėdinimo kamerų filtrai"
+    ],
+    "does": [
+      "Filtrų būklės ir užterštumo vertinimas",
+      "Plaunamų riebalų filtrų valymas",
+      "Vėdinimo kamerų filtrų keitimas",
+      "Aktyvintos anglies filtrų keitimas",
+      "Tinkamų filtrų parinkimas pagal įrangos specifikaciją",
+      "Filtrų tiekimas ir montavimas",
+      "Periodinės filtrų priežiūros organizavimas"
+    ],
+    "whenTitle": "Kada reikalingas filtrų keitimas?",
+    "when": [
+      {
+        "icon": "wind",
+        "text": "Sumažėjęs oro srautas"
+      },
+      {
+        "icon": "cloud",
+        "text": "Sustiprėję nemalonūs kvapai"
+      },
+      {
+        "icon": "alert",
+        "text": "Užteršti arba pažeisti filtrai"
+      },
+      {
+        "icon": "calendar",
+        "text": "Numatytas keitimo terminas"
+      }
+    ],
+    "whyTitle": "Tinkamas filtravimas – efektyvesnė sistema",
+    "whyText": "Filtrų priežiūros periodiškumas nustatomas pagal jų tipą, gamintojo rekomendacijas ir įrangos eksploatacijos sąlygas. Padėsime pasirinkti jūsų sistemai tinkamą sprendimą.",
+    "ctaTitle": "Reikalingi nauji filtrai?",
+    "ctaText": "Susisiekite su mumis dėl filtrų parinkimo, tiekimo ir keitimo.",
+    "quoteButton": "Gauti filtrų keitimo pasiūlymą",
+    "ctaButton": "Gauti filtrų keitimo pasiūlymą"
+  },
+  "en": {
+    "name": "Filter cleaning and replacement",
+    "formName": "Filter cleaning and replacement",
+    "short": "Filter selection and periodic maintenance.",
+    "h1": "Ventilation filter cleaning and replacement",
+    "seoTitle": "Ventilation and activated carbon filter replacement | Zimintra",
+    "seoDescription": "Selection, cleaning, supply and replacement of air handling unit, grease and activated carbon filters across the Baltic states.",
+    "keywords": "ventilation filter replacement, activated carbon filter replacement, grease filter cleaning, AHU filter replacement",
+    "intro": [
+      "We maintain, clean, select and replace filters in commercial ventilation systems according to the technical requirements of the equipment and its operating conditions.",
+      "Properly maintained filters help keep the required airflow, reduce contamination of the system and protect other ventilation components."
+    ],
+    "equipmentTitle": "Filter types we service",
+    "equipment": [
+      "Grease filters",
+      "Activated carbon filters",
+      "Air handling unit filters"
+    ],
+    "does": [
+      "Assessment of filter condition and contamination",
+      "Cleaning of washable grease filters",
+      "Replacement of air handling unit filters",
+      "Replacement of activated carbon filters",
+      "Selecting suitable filters for the equipment specification",
+      "Supply and installation of filters",
+      "Organising periodic filter maintenance"
+    ],
+    "whenTitle": "When is filter replacement needed?",
+    "when": [
+      {
+        "icon": "wind",
+        "text": "Reduced airflow"
+      },
+      {
+        "icon": "cloud",
+        "text": "Stronger unpleasant odours"
+      },
+      {
+        "icon": "alert",
+        "text": "Dirty or damaged filters"
+      },
+      {
+        "icon": "calendar",
+        "text": "A replacement date is due"
+      }
+    ],
+    "whyTitle": "Proper filtration, a more efficient system",
+    "whyText": "How often filters need care depends on their type, the manufacturer recommendations and the operating conditions. We will help you choose the right solution for your system.",
+    "ctaTitle": "Need new filters?",
+    "ctaText": "Contact us about selecting, supplying and replacing filters.",
+    "quoteButton": "Get a filter replacement quote",
+    "ctaButton": "Get a filter replacement quote"
+  }
+}

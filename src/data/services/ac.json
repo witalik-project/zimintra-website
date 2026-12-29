@@ -1,0 +1,130 @@
+{
+  "key": "ac",
+  "group": "cool",
+  "slug": {
+    "lt": "/paslaugos/kondicionieriu-remontas",
+    "en": "/en/services/air-conditioner-repair"
+  },
+  "related": [
+    "ahu",
+    "fridges"
+  ],
+  "fgas": true,
+  "fault": true,
+  "emergency": true,
+  "image": "",
+  "lt": {
+    "name": "Oro kondicionieriai",
+    "formName": "Oro kondicionierių priežiūra ir remontas",
+    "short": "Komercinių kondicionavimo sistemų servisas.",
+    "h1": "Komercinių oro kondicionierių priežiūra ir remontas",
+    "seoTitle": "Komercinių kondicionierių remontas ir priežiūra | Zimintra",
+    "seoDescription": "Komercinių kondicionierių, VRF ir VRV sistemų diagnostika, valymas, techninė priežiūra bei remontas Baltijos šalyse.",
+    "keywords": "komercinių kondicionierių remontas, kondicionierių priežiūra verslui, VRF remontas, kondicionierių diagnostika, komercinių kondicionierių valymas",
+    "intro": [
+      "Atliekame komercinių oro kondicionavimo sistemų diagnostiką, profilaktinę techninę priežiūrą, valymą ir remontą restoranuose, prekybos centruose bei kituose komerciniuose objektuose.",
+      "Padedame užtikrinti komfortišką patalpų mikroklimatą ir patikimą oro kondicionavimo įrangos veikimą visais metų laikais."
+    ],
+    "equipmentTitle": "Aptarnaujama įranga",
+    "equipment": [
+      "Kasetiniai kondicionieriai",
+      "Kanaliniai kondicionieriai",
+      "VRF / VRV sistemos",
+      "Split ir Multi-Split sistemos"
+    ],
+    "does": [
+      "Oro kondicionavimo sistemų diagnostika",
+      "Profilaktinė techninė priežiūra",
+      "Vidinių ir išorinių blokų valymas",
+      "Šaltnešio nuotėkio diagnostika",
+      "Šaltnešio kontūro priežiūra ir remontas",
+      "Elektrinių komponentų bei automatikos diagnostika",
+      "Kondensato nuvedimo sistemų priežiūra",
+      "Šildymo elementų (tenų) montavimas ir keitimas",
+      "Sugedusių komponentų keitimas",
+      "Įrangos parametrų nustatymas ir paleidimas"
+    ],
+    "whenTitle": "Kada reikalingas remontas?",
+    "when": [
+      {
+        "icon": "snow",
+        "text": "Įranga nešaldo arba nešildo"
+      },
+      {
+        "icon": "drops",
+        "text": "Vandens nuotėkis"
+      },
+      {
+        "icon": "alert",
+        "text": "Valdiklyje rodoma klaida"
+      },
+      {
+        "icon": "sound",
+        "text": "Neįprastas triukšmas"
+      }
+    ],
+    "whyTitle": "Komfortas ir patikimas įrangos veikimas",
+    "whyText": "Reguliari oro kondicionavimo sistemų priežiūra padeda išlaikyti įrangos efektyvumą, sumažinti energijos sąnaudas dėl netinkamos įrangos būklės ir išvengti neplanuotų gedimų.",
+    "ctaTitle": "Reikalingas kondicionierių servisas?",
+    "ctaText": "Susisiekite dėl vienkartinio remonto arba periodinės techninės priežiūros.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Air conditioning",
+    "formName": "Air conditioner maintenance and repair",
+    "short": "Service of commercial air conditioning systems.",
+    "h1": "Commercial air conditioner maintenance and repair",
+    "seoTitle": "Commercial air conditioner repair and maintenance | Zimintra",
+    "seoDescription": "Diagnostics, cleaning, maintenance and repair of commercial air conditioners, VRF and VRV systems across the Baltic states.",
+    "keywords": "commercial air conditioner repair, air conditioner maintenance for business, VRF repair, air conditioner diagnostics",
+    "intro": [
+      "We diagnose, maintain, clean and repair commercial air conditioning systems in restaurants, shopping centres and other commercial sites.",
+      "We help ensure a comfortable indoor climate and reliable operation of air conditioning equipment in every season."
+    ],
+    "equipmentTitle": "Equipment we service",
+    "equipment": [
+      "Cassette air conditioners",
+      "Ducted air conditioners",
+      "VRF / VRV systems",
+      "Split and multi-split systems"
+    ],
+    "does": [
+      "Air conditioning system diagnostics",
+      "Preventive maintenance",
+      "Cleaning of indoor and outdoor units",
+      "Refrigerant leak diagnostics",
+      "Maintenance and repair of the refrigerant circuit",
+      "Diagnostics of electrical components and automation",
+      "Maintenance of condensate drainage systems",
+      "Installation and replacement of heating elements",
+      "Replacement of faulty components",
+      "Setting parameters and commissioning"
+    ],
+    "whenTitle": "When is a repair needed?",
+    "when": [
+      {
+        "icon": "snow",
+        "text": "It does not cool or heat"
+      },
+      {
+        "icon": "drops",
+        "text": "Water leakage"
+      },
+      {
+        "icon": "alert",
+        "text": "The controller shows an error"
+      },
+      {
+        "icon": "sound",
+        "text": "Unusual noise"
+      }
+    ],
+    "whyTitle": "Comfort and reliable operation",
+    "whyText": "Regular maintenance of air conditioning helps keep the equipment efficient, reduce energy use caused by poor condition and avoid unplanned breakdowns.",
+    "ctaTitle": "Need air conditioner service?",
+    "ctaText": "Contact us for a one-off repair or periodic maintenance.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

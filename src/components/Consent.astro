@@ -1,0 +1,22 @@
+---
+import { ui } from '../content/ui';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const c = ui[lang].consent;
+---
+<section class="consent" id="consent" aria-labelledby="consent-h" hidden>
+  <h2 id="consent-h">{c.h}</h2>
+  <p>{c.p}</p>
+  <div class="consent-opts" hidden>
+    <label><input type="checkbox" checked disabled /> {c.necessary}</label>
+    <label><input type="checkbox" name="analytics" /> {c.analytics}</label>
+    <label><input type="checkbox" name="marketing" /> {c.marketing}</label>
+    <button type="button" class="btn btn-solid" data-consent="save">{c.save}</button>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-line" data-consent="reject">{c.reject}</button>
+    <button type="button" class="btn btn-solid" data-consent="accept">{c.accept}</button>
+    <button type="button" class="btn-quiet" data-consent="custom">{c.custom}</button>
+  </div>
+</section>
+<script>import '../scripts/consent';</script>

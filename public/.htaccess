@@ -1,0 +1,4 @@
+RewriteEngine On
+# 301 redirects from the old zimintra.lt addresses go here (needs the old sitemap):
+# RewriteRule ^old-path/?$ /paslaugos/ortakiu-valymas [R=301,L]
+ErrorDocument 404 /404.html

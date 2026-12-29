@@ -1,0 +1,64 @@
+backend:
+  name: github
+  repo: witalik-project/zimintra-website
+  branch: main
+  # base_url: https://<oauth-proxy>   # needed once, see docs
+media_folder: public/uploads
+public_folder: /uploads
+locale: lt
+collections:
+  - name: site
+    label: Kontaktai ir rekvizitai
+    files:
+      - name: site
+        label: Svetainės duomenys
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: companyName, label: Įmonės pavadinimas, widget: string }
+          - { name: phone, label: Telefonas (rodomas), widget: string }
+          - { name: phoneTel, label: Telefonas (nuorodai, be tarpų), widget: string }
+          - { name: email, label: Viešas el. paštas, widget: string }
+          - { name: requestInbox, label: Kur siunčiamos užklausos, widget: string }
+          - { name: companyCode, label: Įmonės kodas, widget: string, required: false }
+          - { name: vatCode, label: PVM kodas, widget: string, required: false }
+          - { name: address, label: Registracijos adresas, widget: string, required: false }
+  - name: services
+    label: Paslaugos
+    folder: src/data/services
+    extension: json
+    format: json
+    create: false
+    identifier_field: key
+    fields:
+      - { name: key, label: Raktas, widget: hidden }
+      - { name: group, label: Šaka, widget: select, options: [vent, cool] }
+      - { name: image, label: Nuotrauka, widget: image, required: false }
+      - { name: fgas, label: Rodyti F-dujų sertifikatą, widget: boolean }
+      - { name: fault, label: Rodyti „Pranešti apie gedimą“, widget: boolean }
+      - { name: emergency, label: Rodyti avarinį telefoną, widget: boolean }
+      - { name: related, label: Susijusios paslaugos (raktai), widget: list }
+      - { name: slug, label: Adresai, widget: object, fields: [{ name: lt, label: LT, widget: string }, { name: en, label: EN, widget: string }] }
+      - name: lt
+        label: Lietuviškai
+        widget: object
+        fields: &t
+          - { name: name, label: Pavadinimas, widget: string }
+          - { name: formName, label: Pavadinimas formoje, widget: string }
+          - { name: short, label: Trumpas aprašas, widget: string }
+          - { name: h1, label: H1, widget: string }
+          - { name: seoTitle, label: SEO title, widget: string }
+          - { name: seoDescription, label: SEO description, widget: text }
+          - { name: keywords, label: Raktažodžiai, widget: string }
+          - { name: intro, label: Įvadas (pastraipos), widget: list }
+          - { name: equipmentTitle, label: Įrangos skyriaus antraštė, widget: string, required: false }
+          - { name: does, label: Atliekami darbai, widget: list }
+          - { name: whenTitle, label: „Kada reikalinga“ antraštė, widget: string }
+          - { name: when, label: Požymiai, widget: list, fields: [{ name: icon, label: Ikona, widget: string }, { name: text, label: Tekstas, widget: string }] }
+          - { name: whyTitle, label: Naudos antraštė, widget: string }
+          - { name: whyText, label: Naudos tekstas, widget: text }
+          - { name: ctaTitle, label: Pabaigos antraštė, widget: string }
+          - { name: ctaText, label: Pabaigos tekstas, widget: string }
+          - { name: quoteButton, label: Viršutinis mygtukas, widget: string }
+          - { name: ctaButton, label: Apatinis mygtukas, widget: string }
+      - { name: en, label: English, widget: object, fields: *t }

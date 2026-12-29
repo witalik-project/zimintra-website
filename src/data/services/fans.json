@@ -1,0 +1,116 @@
+{
+  "key": "fans",
+  "group": "vent",
+  "slug": {
+    "lt": "/paslaugos/ventiliatoriu-remontas",
+    "en": "/en/services/fan-repair"
+  },
+  "related": [
+    "ahu",
+    "cleaning"
+  ],
+  "fgas": false,
+  "fault": true,
+  "emergency": true,
+  "image": "",
+  "lt": {
+    "name": "Ventiliatorių priežiūra ir remontas",
+    "formName": "Ventiliatorių priežiūra ir remontas",
+    "short": "Diagnostika, remontas ir komponentų keitimas.",
+    "h1": "Ventiliatorių priežiūra ir remontas",
+    "seoTitle": "Pramoninių ventiliatorių priežiūra ir remontas | Zimintra",
+    "seoDescription": "Vėdinimo sistemų ventiliatorių diagnostika, priežiūra, remontas ir keitimas Baltijos šalyse. Avarinis servisas 24/7.",
+    "keywords": "ventiliatorių remontas, pramoninių ventiliatorių remontas, ventiliatorių priežiūra, ištraukimo ventiliatorių remontas",
+    "intro": [
+      "Atliekame komercinių ir pramoninių vėdinimo sistemų ventiliatorių diagnostiką, profilaktinę techninę priežiūrą, remontą bei keitimą visose Baltijos šalyse.",
+      "Esant sudėtingiems gedimams ar ilgam atsarginių dalių tiekimo terminui, ieškome alternatyvių techninių sprendimų, padedančių sumažinti verslo prastovas."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Ventiliatorių ir elektros variklių diagnostika",
+      "Profilaktinė techninė priežiūra",
+      "Triukšmo ir vibracijos priežasčių nustatymas",
+      "Mechaninių ir elektrinių gedimų šalinimas",
+      "Susidėvėjusių komponentų keitimas",
+      "Ventiliatorių parinkimas ir keitimas",
+      "Laikinų techninių sprendimų pritaikymas",
+      "Sistemos veikimo patikrinimas po remonto"
+    ],
+    "whenTitle": "Kada reikalinga diagnostika?",
+    "when": [
+      {
+        "icon": "sound",
+        "text": "Padidėjęs triukšmas"
+      },
+      {
+        "icon": "pulse",
+        "text": "Neįprasta vibracija"
+      },
+      {
+        "icon": "wind",
+        "text": "Sumažėjęs oro srautas"
+      },
+      {
+        "icon": "alert",
+        "text": "Ventiliatorius neveikia"
+      }
+    ],
+    "whyTitle": "Patikimas vėdinimas – sklandi verslo veikla",
+    "whyText": "Laiku atliekama ventiliatorių priežiūra padeda sumažinti netikėtų gedimų riziką, palaikyti reikiamą oro srautą ir išvengti neplanuotų įrangos prastovų.",
+    "ctaTitle": "Sutriko ventiliatoriaus veikimas?",
+    "ctaText": "Susisiekite su mumis dėl techninės pagalbos.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Fan maintenance and repair",
+    "formName": "Fan maintenance and repair",
+    "short": "Diagnostics, repair and component replacement.",
+    "h1": "Fan maintenance and repair",
+    "seoTitle": "Industrial fan maintenance and repair | Zimintra",
+    "seoDescription": "Diagnostics, maintenance, repair and replacement of ventilation fans in the Baltic states. Emergency service 24/7.",
+    "keywords": "fan repair, industrial fan repair, fan maintenance, extraction fan repair",
+    "intro": [
+      "We diagnose, maintain, repair and replace fans in commercial and industrial ventilation systems across all the Baltic states.",
+      "For complex faults or long spare-part lead times, we look for alternative technical solutions that help reduce business downtime."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Diagnostics of fans and electric motors",
+      "Preventive maintenance",
+      "Finding the causes of noise and vibration",
+      "Fixing mechanical and electrical faults",
+      "Replacement of worn components",
+      "Fan selection and replacement",
+      "Temporary technical solutions",
+      "System check after the repair"
+    ],
+    "whenTitle": "When is diagnostics needed?",
+    "when": [
+      {
+        "icon": "sound",
+        "text": "Increased noise"
+      },
+      {
+        "icon": "pulse",
+        "text": "Unusual vibration"
+      },
+      {
+        "icon": "wind",
+        "text": "Reduced airflow"
+      },
+      {
+        "icon": "alert",
+        "text": "The fan does not work"
+      }
+    ],
+    "whyTitle": "Reliable ventilation, smooth business",
+    "whyText": "Timely fan maintenance helps reduce the risk of unexpected breakdowns, keep the required airflow and avoid unplanned equipment downtime.",
+    "ctaTitle": "Is your fan not working properly?",
+    "ctaText": "Contact us for technical help.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

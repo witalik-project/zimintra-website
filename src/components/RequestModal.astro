@@ -1,0 +1,14 @@
+---
+import RequestForm from './RequestForm.astro';
+import { ui } from '../content/ui';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+---
+<dialog id="req-modal" class="modal" aria-label={ui[lang].forms.quote.h}>
+  <button type="button" class="modal-x" aria-label={ui[lang].forms.close}>×</button>
+  <div class="modal-body">
+    <div data-pane="quote"><RequestForm lang={lang} kind="quote" uid="m-quote" /></div>
+    <div data-pane="fault" hidden><RequestForm lang={lang} kind="fault" uid="m-fault" /></div>
+  </div>
+</dialog>
+<script>import '../scripts/modal';</script>

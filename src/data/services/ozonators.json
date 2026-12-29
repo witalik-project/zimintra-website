@@ -1,0 +1,117 @@
+{
+  "key": "ozonators",
+  "group": "vent",
+  "slug": {
+    "lt": "/paslaugos/ozonatoriu-prieziura",
+    "en": "/en/services/ozonator-service"
+  },
+  "related": [
+    "filters",
+    "ahu",
+    "cleaning"
+  ],
+  "fgas": false,
+  "fault": true,
+  "emergency": false,
+  "image": "",
+  "lt": {
+    "name": "Ozonatorių priežiūra ir remontas",
+    "formName": "Ozonatorių priežiūra ir remontas",
+    "short": "Diagnostika, programavimas ir remontas.",
+    "h1": "Ozonatorių priežiūra ir remontas",
+    "seoTitle": "Ozonatorių priežiūra ir remontas | Zimintra",
+    "seoDescription": "Vėdinimo sistemose integruotų ozonatorių diagnostika, techninė priežiūra, remontas ir valdymo parametrų nustatymas Baltijos šalyse.",
+    "keywords": "ozonatorių remontas, ozonatorių priežiūra, ozonavimo sistemų diagnostika, kvapų mažinimas vėdinime",
+    "intro": [
+      "Atliekame vėdinimo sistemose integruotų ozonatorių diagnostiką, techninę priežiūrą, remontą ir valdymo parametrų nustatymą.",
+      "Rūpinamės patikimu ozonavimo sistemų veikimu, atsižvelgdami į įrangos techninius reikalavimus ir konkrečios vėdinimo sistemos specifiką."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Ozonatorių techninės būklės įvertinimas",
+      "Profilaktinė techninė priežiūra",
+      "Elektrinių komponentų diagnostika",
+      "Valdymo sistemų ir automatikos diagnostika",
+      "Valdymo parametrų nustatymas ir programavimas",
+      "Gedimų priežasčių nustatymas bei šalinimas",
+      "Susidėvėjusių ir sugedusių komponentų keitimas",
+      "Įrangos paleidimas po remonto"
+    ],
+    "whenTitle": "Kada reikalinga diagnostika?",
+    "when": [
+      {
+        "icon": "alert",
+        "text": "Valdiklyje rodoma klaida"
+      },
+      {
+        "icon": "power",
+        "text": "Įrenginys neįsijungia"
+      },
+      {
+        "icon": "gear",
+        "text": "Sutrikęs sistemos valdymas"
+      },
+      {
+        "icon": "calendar",
+        "text": "Reikalinga periodinė priežiūra"
+      }
+    ],
+    "whyTitle": "Efektyvi kvapų mažinimo sistema",
+    "whyText": "Tinkamai eksploatuojama ir prižiūrima ozonavimo įranga padeda mažinti ištraukiamo oro kvapus. Profesionali diagnostika leidžia laiku nustatyti veikimo sutrikimus ir pasirūpinti tinkamu sistemos eksploatavimu.",
+    "ctaTitle": "Reikalinga ozonatoriaus diagnostika?",
+    "ctaText": "Susisiekite su mumis dėl techninės priežiūros ar remonto.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Ozonator service and repair",
+    "formName": "Ozonator service and repair",
+    "short": "Diagnostics, programming and repair.",
+    "h1": "Ozonator service and repair",
+    "seoTitle": "Ozonator service and repair | Zimintra",
+    "seoDescription": "Diagnostics, maintenance, repair and parameter setting of ozonators integrated in ventilation systems across the Baltic states.",
+    "keywords": "ozonator repair, ozonator maintenance, ozonation system diagnostics, odour reduction in ventilation",
+    "intro": [
+      "We diagnose, maintain and repair ozonators integrated in ventilation systems and set their control parameters.",
+      "We look after the reliable operation of ozonation systems, taking into account the technical requirements of the equipment and the specifics of the ventilation system."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Assessment of the technical condition of ozonators",
+      "Preventive maintenance",
+      "Diagnostics of electrical components",
+      "Diagnostics of control systems and automation",
+      "Setting and programming of control parameters",
+      "Finding and fixing the causes of faults",
+      "Replacement of worn and faulty components",
+      "Commissioning after repair"
+    ],
+    "whenTitle": "When is diagnostics needed?",
+    "when": [
+      {
+        "icon": "alert",
+        "text": "The controller shows an error"
+      },
+      {
+        "icon": "power",
+        "text": "The unit does not switch on"
+      },
+      {
+        "icon": "gear",
+        "text": "The system control has failed"
+      },
+      {
+        "icon": "calendar",
+        "text": "Periodic maintenance is due"
+      }
+    ],
+    "whyTitle": "An effective odour reduction system",
+    "whyText": "Properly operated and maintained ozonation equipment helps reduce odours in extracted air. Professional diagnostics identifies faults in time and keeps the system running properly.",
+    "ctaTitle": "Need ozonator diagnostics?",
+    "ctaText": "Contact us about maintenance or repair.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

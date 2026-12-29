@@ -1,36 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Why from '../components/Why.astro';
-import ContactDetails from '../components/ContactDetails.astro';
-import { routes, type Lang } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import BalticMap from '../components/BalticMap.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { company } from '../content/company';
+import { href, routes, type Lang } from '../lib/site';
 import { ui } from '../content/ui';
 const { lang } = Astro.props as { lang: Lang };
-const m = {
-  lt: {
-    title: 'Apie Zimintra: vėdinimo ir šaldymo priežiūra Baltijos šalyse', description: 'MB Zimintra veikia Lietuvoje, Latvijoje ir Estijoje: vėdinimo, oro ištraukimo, kondicionavimo ir šaldymo sistemų valymas, priežiūra ir remontas.', h1: 'Apie Zimintra',
-    lead: 'MB „Zimintra“ veikia Lietuvoje, Latvijoje ir Estijoje ir specializuojasi vėdinimo, oro ištraukimo ir šaldymo sistemų priežiūros srityje.',
-    p: ['Nuo 2023 metų dirbame su tarptautiniais restoranų tinklais ir prekybos įmonėmis: valome sistemas, jas prižiūrime ir remontuojame.', 'Mūsų stiprybė yra operatyvus reagavimas, techninė kompetencija ir gebėjimas spręsti sudėtingus inžinerinius uždavinius. Ne kartą išsprendėme gedimus, kurių nepavyko pašalinti 3–5 kitoms vietinėms įmonėms.', 'Avarinius iškvietimus priimame visą parą, visomis savaitės dienomis.'],
-    team: 'Komanda ir kontaktai',
-  },
-  en: {
-    title: 'About Zimintra: ventilation and refrigeration service in the Baltics', description: 'MB Zimintra operates in Lithuania, Latvia and Estonia: cleaning, maintenance and repair of ventilation, extraction, air conditioning and refrigeration systems.', h1: 'About Zimintra',
-    lead: 'MB “Zimintra” operates in Lithuania, Latvia and Estonia and specialises in servicing ventilation, air extraction and refrigeration systems.',
-    p: ['Since 2023 we have worked with international restaurant chains and retailers: cleaning systems, maintaining them and repairing them.', 'Our strengths are fast response, technical depth and the ability to solve complex engineering problems. We have repeatedly solved faults that 3–5 other local companies could not.', 'We take emergency calls around the clock, every day of the week.'],
-    team: 'Team and contact',
-  },
-}[lang];
+const m = ui[lang].about;
 const crumbs = [{ name: ui[lang].nav.about, path: routes.about[lang] }];
+const forIcons = ['wind', 'stack', 'box', 'gear'];
 ---
 <Base lang={lang} title={m.title} description={m.description} paths={routes.about} crumbs={crumbs}>
-  <PageHero lang={lang} h1={m.h1} lead={m.lead} crumbs={[{ label: ui[lang].nav.about }]} />
-  <section class="band tone-1">
-    <div class="wrap narrow">
-      {m.p.map((x) => <p class="prose">{x}</p>)}
+  <section class="band tone-0 page-hero compact">
+    <div class="wrap svc-top">
+      <div>
+        <Breadcrumbs lang={lang} items={[{ label: ui[lang].nav.about }]} home={routes.home[lang]} />
+        <h1>{m.h1}</h1>
+        <p class="tagline">{m.tagline}</p>
+        {m.p.map((x) => <p class="lead">{x}</p>)}
+        <p class="lead strong">{m.closing}</p>
+      </div>
+      <Photo lang={lang} icon="gear" />
     </div>
   </section>
-  <Why lang={lang} tone={4} />
+  <section class="band tone-1">
+    <div class="wrap">
+      <h2>{m.whyH}</h2>
+      <ul class="why-grid">
+        {m.why.map(([ic, h, p]) => <li><Icon name={ic} /><h3>{h}</h3><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band tone-2">
+    <div class="wrap">
+      <h2>{m.qualH}</h2>
+      <p class="lead">{m.qualLead}</p>
+      <ul class="why-grid three">
+        {m.qual.map(([ic, h, p]) => <li><Icon name={ic} /><h3>{h}</h3><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band tone-3">
+    <div class="wrap">
+      <h2>{m.forH}</h2>
+      <ul class="for-grid">
+        {m.forList.map((x, i) => <li><Photo lang={lang} icon={forIcons[i]} /><b>{x}</b></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band tone-4">
+    <div class="wrap map-grid">
+      <div>
+        <h2>{m.geoH}</h2>
+        <p class="lead strong">{m.geoSub}</p>
+        <ul class="flags">
+          <li><span aria-hidden="true">🇱🇹</span> {ui[lang].map.countries.lt}</li>
+          <li><span aria-hidden="true">🇱🇻</span> {ui[lang].map.countries.lv}</li>
+          <li><span aria-hidden="true">🇪🇪</span> {ui[lang].map.countries.ee}</li>
+        </ul>
+        <p class="lead">{m.geoText}</p>
+      </div>
+      <BalticMap lang={lang} />
+    </div>
+  </section>
   <section class="band tone-5">
-    <div class="wrap narrow"><h2>{m.team}</h2><ContactDetails lang={lang} /></div>
+    <div class="wrap cta-block">
+      <div>
+        <h2>{m.ctaH}</h2>
+        <p class="lead">{m.ctaP}</p>
+        <p class="emerg-line"><a href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
+      </div>
+      <a class="btn btn-solid btn-big" href={`${href(routes.contact[lang])}#uzklausa`} data-open="quote">{m.ctaBtn}</a>
+    </div>
   </section>
 </Base>

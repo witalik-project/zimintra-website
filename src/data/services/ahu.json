@@ -1,0 +1,119 @@
+{
+  "key": "ahu",
+  "group": "vent",
+  "slug": {
+    "lt": "/paslaugos/vedinimo-irenginiu-prieziura",
+    "en": "/en/services/air-handling-units"
+  },
+  "related": [
+    "fans",
+    "filters",
+    "ac"
+  ],
+  "fgas": false,
+  "fault": true,
+  "emergency": false,
+  "image": "",
+  "lt": {
+    "name": "Vėdinimo įrenginių (AHU) priežiūra ir remontas",
+    "formName": "Vėdinimo įrenginių (AHU) priežiūra ir remontas",
+    "short": "Mechaninių ir valdymo sistemų aptarnavimas.",
+    "h1": "Vėdinimo įrenginių (AHU) priežiūra ir remontas",
+    "seoTitle": "Vėdinimo kamerų (AHU) priežiūra ir remontas | Zimintra",
+    "seoDescription": "Vėdinimo įrenginių (AHU) techninė priežiūra, diagnostika, automatikos, šildymo ir vėsinimo sekcijų remontas Baltijos šalyse.",
+    "keywords": "vėdinimo kamerų priežiūra, AHU priežiūra, vėdinimo įrenginių remontas, ventiliacijos automatikos remontas",
+    "intro": [
+      "Atliekame kompleksinę vėdinimo įrenginių techninę priežiūrą, diagnostiką ir remontą komerciniuose bei pramoniniuose objektuose.",
+      "Prižiūrime mechanines, elektrines ir automatikos sistemas, rūpinamės patikimu oro tiekimu bei šalinimu, tinkamu įrangos veikimu ir patalpų mikroklimatu."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Vėdinimo kamerų profilaktinė techninė priežiūra",
+      "Mechaninių ir elektrinių komponentų diagnostika",
+      "Tiekiamo ir šalinamo oro ventiliatorių priežiūra",
+      "Filtrų būklės vertinimas ir keitimas",
+      "Šildymo ir vėsinimo sekcijų priežiūra",
+      "Elektrinių šildytuvų diagnostika ir remontas",
+      "Automatikos ir valdymo sistemų diagnostika",
+      "Valdymo parametrų nustatymas ir programavimas",
+      "Įrangos veikimo patikrinimas bei paleidimas"
+    ],
+    "whenTitle": "Kada reikalinga techninė priežiūra?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "Nepalaikoma reikiama temperatūra"
+      },
+      {
+        "icon": "wind",
+        "text": "Nepakankamas oro srautas"
+      },
+      {
+        "icon": "alert",
+        "text": "Valdiklyje rodoma klaida"
+      },
+      {
+        "icon": "gear",
+        "text": "Neveikia sistemos komponentai"
+      }
+    ],
+    "whyTitle": "Kompleksinė įrangos priežiūra",
+    "whyText": "Reguliari vėdinimo kamerų priežiūra padeda užtikrinti efektyvų sistemos veikimą, stabilesnį patalpų mikroklimatą ir sumažinti neplanuotų remonto darbų poreikį.",
+    "ctaTitle": "Pasirūpinkime jūsų vėdinimo įrenginiais",
+    "ctaText": "Siūlome vienkartinę diagnostiką ir periodinės techninės priežiūros sprendimus.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Gauti priežiūros pasiūlymą"
+  },
+  "en": {
+    "name": "Air handling unit (AHU) maintenance and repair",
+    "formName": "Air handling unit (AHU) maintenance and repair",
+    "short": "Servicing of mechanical and control systems.",
+    "h1": "Air handling unit (AHU) maintenance and repair",
+    "seoTitle": "Air handling unit (AHU) maintenance and repair | Zimintra",
+    "seoDescription": "Technical maintenance, diagnostics and repair of air handling units: automation, heating and cooling sections, across the Baltic states.",
+    "keywords": "AHU maintenance, air handling unit repair, ventilation automation repair",
+    "intro": [
+      "We carry out complete maintenance, diagnostics and repair of air handling units at commercial and industrial sites.",
+      "We service mechanical, electrical and automation systems, taking care of reliable air supply and extraction, proper equipment operation and a good indoor climate."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Preventive maintenance of air handling units",
+      "Diagnostics of mechanical and electrical components",
+      "Maintenance of supply and extract fans",
+      "Filter condition assessment and replacement",
+      "Maintenance of heating and cooling sections",
+      "Diagnostics and repair of electric heaters",
+      "Diagnostics of automation and control systems",
+      "Setting and programming of control parameters",
+      "Operation check and commissioning"
+    ],
+    "whenTitle": "When is maintenance needed?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "The required temperature is not held"
+      },
+      {
+        "icon": "wind",
+        "text": "Insufficient airflow"
+      },
+      {
+        "icon": "alert",
+        "text": "The controller shows an error"
+      },
+      {
+        "icon": "gear",
+        "text": "System components do not work"
+      }
+    ],
+    "whyTitle": "Complete equipment care",
+    "whyText": "Regular maintenance of air handling units helps ensure efficient operation, a more stable indoor climate and fewer unplanned repairs.",
+    "ctaTitle": "Let's take care of your air handling units",
+    "ctaText": "We offer one-off diagnostics and periodic maintenance solutions.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Get a maintenance quote"
+  }
+}

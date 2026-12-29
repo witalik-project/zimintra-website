@@ -6,18 +6,35 @@ import RequestForm from '../components/RequestForm.astro';
 import { routes, type Lang } from '../lib/site';
 import { ui } from '../content/ui';
 const { lang } = Astro.props as { lang: Lang };
-const m = {
-  lt: { title: 'Kontaktai ir užklausa: pranešti apie gedimą | Zimintra', description: 'Skambinkite +370 611 11584 visą parą arba pateikite užklausą: pranešti apie gedimą ar gauti pasiūlymą vėdinimo, kondicionavimo ir šaldymo sistemoms.', h1: 'Kontaktai ir užklausa', lead: 'Jei gedimas dabar, skambinkite. Tai greičiausia. Kitu atveju pasirinkite užklausos tipą.' },
-  en: { title: 'Contact and request: report a fault | Zimintra', description: 'Call +370 611 11584 around the clock or send a request: report a fault or ask for a quote for ventilation, air conditioning and refrigeration systems.', h1: 'Contact and request', lead: 'If the fault is happening now, call. It is the fastest way. Otherwise choose the type of request.' },
-}[lang];
+const m = ui[lang].contactPage;
+const f = ui[lang].forms;
 const crumbs = [{ name: ui[lang].nav.contact, path: routes.contact[lang] }];
 ---
 <Base lang={lang} title={m.title} description={m.description} paths={routes.contact} crumbs={crumbs}>
   <PageHero lang={lang} h1={m.h1} lead={m.lead} crumbs={[{ label: ui[lang].nav.contact }]} />
-  <section class="band tone-6">
+  <section class="band tone-6" id="uzklausa">
     <div class="wrap contact-grid">
-      <ContactDetails lang={lang} />
-      <RequestForm lang={lang} />
+      <div><ContactDetails lang={lang} full /></div>
+      <div class="tabbed" id="gedimas-wrap">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-quote" aria-controls="pane-quote" aria-selected="true" data-tab="quote">{f.tabs.quote}</button>
+          <button type="button" role="tab" id="tab-fault" aria-controls="pane-fault" aria-selected="false" data-tab="fault">{f.tabs.fault}</button>
+        </div>
+        <div role="tabpanel" id="pane-quote" aria-labelledby="tab-quote"><RequestForm lang={lang} kind="quote" uid="c-quote" /></div>
+        <div role="tabpanel" id="pane-fault" aria-labelledby="tab-fault" hidden><RequestForm lang={lang} kind="fault" uid="c-fault" /></div>
+      </div>
     </div>
   </section>
+  <span id="gedimas"></span>
 </Base>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [data-tab]')];
+  const show = (k: string) => tabs.forEach((t) => {
+    const on = t.dataset.tab === k;
+    t.setAttribute('aria-selected', String(on));
+    document.getElementById(`pane-${t.dataset.tab}`)!.hidden = !on;
+  });
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab!)));
+  if (location.hash === '#gedimas') show('fault');
+  addEventListener('hashchange', () => show(location.hash === '#gedimas' ? 'fault' : 'quote'));
+</script>

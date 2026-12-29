@@ -1,23 +1,19 @@
 import { TARGET } from '../lib/site';
+import site from '../data/site.json';
 
 export type Fact<T> = { value: T; confirmed: boolean; required: boolean };
-const f = <T>(value: T, confirmed: boolean, required = !confirmed): Fact<T> => ({ value, confirmed, required });
+const f = <T>(value: T, confirmed: boolean, required = true): Fact<T> => ({ value, confirmed, required });
+const text = (v: string, required = true) => f(v, v.trim() !== '', required);
 
 export const company = {
-  name: f('MB „Zimintra“', true),
-  phone: f('+370 611 11584', true),
-  phoneTel: f('+37061111584', true),
-  emailOwner: f('agnieska@zimintra.lt', true),
-  emailGeneral: f('info@zimintra.lt', false),
-  ownerName: f('Agnieška Ziminė', true),
-  ownerTitle: f({ lt: 'savininkė', en: 'owner' }, false),
-  ets: f(true, false),
-  fgasCertificate: f('', false),
-  clientPermission: f(true, false),
-  testimonialPermission: f(true, false),
-  companyCode: f('', false),
-  address: f('', false),
-  requestInbox: f('', false),
+  name: f(site.companyName, true, false),
+  phone: f(site.phone, true, false),
+  phoneTel: f(site.phoneTel, true, false),
+  emailGeneral: f(site.email, true, false),
+  requestInbox: text(site.requestInbox),
+  companyCode: text(site.companyCode),
+  vatCode: text(site.vatCode, false),
+  address: text(site.address),
 };
 
 export function assertConfirmed() {

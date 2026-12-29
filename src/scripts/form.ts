@@ -1,186 +1,110 @@
-type Ui = (typeof import('../content/ui'))['ui']['lt'];
-type Data = Record<string, string>;
-type Photo = { blob: Blob; url: string };
+import { ui } from '../content/ui';
 
 declare const __TARGET__: string;
-
-const MAX_PHOTOS = 5;
-
-async function shrink(file: File): Promise<Photo | null> {
-  try {
-    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement('canvas');
-    c.width = Math.round(bmp.width * k);
-    c.height = Math.round(bmp.height * k);
-    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
-    // Re-encoding through a canvas drops EXIF, including GPS.
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.8));
-    return blob ? { blob, url: URL.createObjectURL(blob) } : null;
-  } catch {
-    return null;
-  }
-}
+const MAX_FILES = 5, MAX_BYTES = 10 * 1024 * 1024;
+const okType = (f: File) => f.type.startsWith('image/') || /\.(pdf|docx?|xlsx?|txt)$/i.test(f.name);
 
 async function realSend(fd: FormData) {
-  const res = await fetch('api/request.php', { method: 'POST', body: fd });
-  if (!res.ok) throw new Error(String(res.status));
-  const j = await res.json();
-  if (!j.ok) throw new Error('rejected');
+  const res = await fetch(new URL('api/request.php', document.baseURI), { method: 'POST', body: fd });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.ok) throw new Error('rejected');
   return j.ref as string;
 }
-
 async function mockSend(_fd: FormData) {
   // MOCK_SEND_MARKER: github and local builds only; nothing is sent or stored.
   await new Promise((r) => setTimeout(r, 700));
   if (new URLSearchParams(location.search).get('mock') === 'fail') throw new Error('mock failure');
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, '0');
+  const d = new Date(), p = (n: number) => String(n).padStart(2, '0');
   return `ZIM-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 }
 const send = __TARGET__ === 'hostinger' ? realSend : mockSend;
 
-export function initForm(form: HTMLFormElement, t: Ui, short: boolean) {
-  const e = t.form.errors;
-  const key = `zim-draft-${form.dataset.mode}`;
+const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const isPhone = (v: string) => (v.match(/\d/g) ?? []).length >= 7 && /^[+()\d][\d\s()+-]*$/.test(v);
+
+function init(form: HTMLFormElement) {
+  const lang = (form.dataset.lang as 'lt' | 'en') ?? 'lt';
+  const t = ui[lang].forms, e = t.errors;
+  const kind = form.dataset.kind as 'quote' | 'fault';
   const q = <T extends Element>(s: string) => form.querySelector<T>(s)!;
-  const photos: Photo[] = [];
-  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | null;
-  const val = (n: string) => (field(n)?.value ?? '').trim();
-  const route = () => (short ? 'urgent' : (form.querySelector<HTMLInputElement>('input[name=route]:checked')!.value as 'urgent' | 'quote'));
-
-  const applyRoute = () => {
-    const r = route();
-    form.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => {
-      const f = el.dataset.for;
-      const on = f === 'both' || f === r;
-      el.hidden = !on;
-      el.querySelectorAll<HTMLInputElement>('input,select,textarea').forEach((i) => (i.disabled = !on));
-    });
-    if (field('phone')) field('phone')!.required = r === 'urgent' || short;
-  };
-
-  const setErr = (n: string, msg: string | null) => {
-    const el = form.querySelector<HTMLElement>(`#${form.dataset.mode}-${n}-err`);
-    const input = field(n);
-    if (el) { el.hidden = !msg; el.textContent = msg ?? ''; }
-    input?.setAttribute('aria-invalid', String(!!msg));
-  };
-
-  function validate(): string[] {
-    const bad: string[] = [];
-    const need = (n: string, m = e.required) => { const ok = !field(n)?.disabled && val(n) === '' ; if (ok) { setErr(n, m); bad.push(n); } else setErr(n, null); };
-    const r = route();
-    ['phone', 'email', 'what', 'service', 'country', 'city', 'address', 'message', 'name'].forEach((n) => setErr(n, null));
-    if (short) {
-      need('message');
-      if (val('phone') === '') { setErr('phone', e.urgentPhone); bad.push('phone'); }
-    } else if (r === 'urgent') {
-      ['what', 'country', 'city', 'address'].forEach((n) => need(n));
-      if (val('phone') === '') { setErr('phone', e.urgentPhone); bad.push('phone'); }
-    } else {
-      ['service', 'country', 'city'].forEach((n) => need(n));
-      if (val('phone') === '' && val('email') === '') { setErr('phone', e.contact); bad.push('phone'); }
-    }
-    if (val('phone') && !/^[+()\d][\d\s()+-]{5,}$/.test(val('phone'))) { setErr('phone', e.phone); bad.push('phone'); }
-    if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) { setErr('email', e.email); bad.push('email'); }
-    return [...new Set(bad)];
-  }
-
-  // draft: never lose what was typed
-  const save = () => {
-    const d: Data = {};
-    [...form.elements].forEach((el) => {
-      const i = el as HTMLInputElement;
-      if (!i.name || i.type === 'file' || i.name === 'website' || i.name === 't0' || i.type === 'radio') return;
-      d[i.name] = i.value;
-    });
-    if (!short) d.__route = route();
-    try { localStorage.setItem(key, JSON.stringify(d)); } catch { /* storage unavailable */ }
-  };
-  const restore = () => {
-    try {
-      const d: Data = JSON.parse(localStorage.getItem(key) ?? '{}');
-      for (const [k, v] of Object.entries(d)) if (k !== '__route' && field(k)) field(k)!.value = v;
-      if (d.__route && !short) form.querySelector<HTMLInputElement>(`input[name=route][value=${d.__route}]`)!.checked = true;
-    } catch { /* ignore bad draft */ }
-  };
-
-  restore();
-  const sp = new URLSearchParams(location.search);
-  if (!short) {
-    if (location.hash === '#pasiulymas') form.querySelector<HTMLInputElement>('input[name=route][value=quote]')!.checked = true;
-    if (location.hash === '#gedimas') form.querySelector<HTMLInputElement>('input[name=route][value=urgent]')!.checked = true;
-    const preset = (name: string, v: string | null) => { if (v && field(name)) field(name)!.value = v; };
-    preset('what', sp.get('issue'));
-    preset('part', sp.get('part'));
-    const svc = sp.get('service') ?? (form.dataset.service || null);
-    preset('service', svc);
-    if (svc) form.querySelector<HTMLInputElement>('input[name=route][value=quote]')!.checked = true;
-  }
-  field('t0')!.value = String(Date.now());
-  applyRoute();
-  form.addEventListener('input', save);
-  form.addEventListener('change', (ev) => { if ((ev.target as HTMLInputElement).name === 'route') { applyRoute(); save(); } });
-
-  // photos
-  const thumbs = form.querySelector<HTMLElement>('.thumbs');
-  const fileInput = field('photos');
-  const drawThumbs = () => {
-    if (!thumbs) return;
-    thumbs.innerHTML = '';
-    photos.forEach((p, i) => {
-      const li = document.createElement('li');
-      const img = document.createElement('img');
-      img.src = p.url; img.alt = '';
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', `${t.form.photos} ${i + 1}: ×`);
-      b.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); drawThumbs(); };
-      li.append(img, b); thumbs.append(li);
-    });
-  };
-  fileInput?.addEventListener('change', async () => {
-    const files = [...(fileInput.files ?? [])];
-    const room = MAX_PHOTOS - photos.length;
-    const err = form.querySelector<HTMLElement>('.photos .err');
-    if (err) { err.hidden = files.length <= room; err.textContent = e.photos; }
-    for (const f of files.slice(0, Math.max(room, 0))) {
-      const p = await shrink(f);
-      if (p) photos.push(p);
-    }
-    fileInput.value = '';
-    drawThumbs();
-  });
-
-  // submit
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => field(n)?.value.trim() ?? '';
   const body = q<HTMLElement>('.form-body'), result = q<HTMLElement>('.form-result');
   const ok = q<HTMLElement>('.res-ok'), fail = q<HTMLElement>('.res-fail'), summary = q<HTMLElement>('.err-summary');
-  const btn = q<HTMLButtonElement>('.submit');
-  const label = btn.textContent!;
+  const btn = q<HTMLButtonElement>('.submit'), label = btn.textContent!;
+  const picker = q<HTMLInputElement>('input[type=file]'), list = q<HTMLElement>('.files');
+  let files: File[] = [];
+
+  const setErr = (n: string, msg: string | null) => {
+    const el = form.querySelector<HTMLElement>(`#${n}-err-${form.id}`);
+    if (el) { el.hidden = !msg; el.textContent = msg ?? ''; }
+    field(n)?.setAttribute('aria-invalid', String(!!msg));
+  };
+  const renderFiles = () => {
+    list.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      li.append(f.name + ' ');
+      b.type = 'button'; b.textContent = `${t.remove} ×`; b.className = 'btn-quiet';
+      b.addEventListener('click', () => { files.splice(i, 1); renderFiles(); });
+      li.append(b);
+      return li;
+    }));
+  };
+  picker.addEventListener('change', () => {
+    const add = [...picker.files!];
+    picker.value = '';
+    const bad = add.some((f) => f.size > MAX_BYTES || !okType(f)) || files.length + add.length > MAX_FILES;
+    const fe = form.querySelector<HTMLElement>(`#files-err-${form.id}`)!;
+    fe.hidden = !bad; fe.textContent = bad ? e.file : '';
+    if (bad) return;
+    files.push(...add); renderFiles();
+    window.dataLayer?.push({ event: 'attachment_added', form: kind });
+  });
+
+  const reset = () => {
+    result.hidden = true; ok.hidden = true; fail.hidden = true; body.hidden = false; summary.hidden = true;
+    form.reset(); files = []; renderFiles();
+    form.querySelectorAll<HTMLElement>('.err').forEach((x) => (x.hidden = true));
+    field('t0').value = String(Date.now());
+  };
+  reset();
+  const preset = (svc: string) => {
+    const s = form.elements.namedItem('service') as HTMLSelectElement | null;
+    if (s && svc) s.value = svc;
+  };
+  preset(form.dataset.service ?? '');
+  form.addEventListener('preset', (ev) => { reset(); preset((ev as CustomEvent).detail.service); });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const bad = validate();
-    if (bad.length) {
-      summary.textContent = e.summary; summary.hidden = false;
-      field(bad[0])?.focus();
-      return;
+    const bad: string[] = [];
+    const mark = (n: string, cond: boolean, msg: string) => { if (cond) { setErr(n, msg); bad.push(n); } else setErr(n, null); };
+    if (kind === 'quote') {
+      const em = val('email'), ph = val('phone');
+      mark('phone', !!ph && !isPhone(ph), e.phone);
+      mark('email', !!em && !isEmail(em), e.email);
+      if (!em && !ph) { setErr('phone', e.contact); bad.push('phone'); }
+    } else {
+      mark('equipment', !val('equipment'), e.equipment);
+      mark('phone', !isPhone(val('phone')), e.phone);
+      mark('address', val('address').length < 3, e.address);
     }
+    mark('message', val('message').length < 3, e.message);
+    if (bad.length) { summary.textContent = e.summary; summary.hidden = false; (field(bad[0]) as HTMLElement).focus(); return; }
     summary.hidden = true;
     if (val('website')) { show(true, 'ZIM-0000'); return; } // honeypot: bots see a success page, nothing is sent
-    btn.disabled = true; btn.textContent = t.form.sending;
-    const fd = new FormData();
-    fd.append('schema', '1');
-    fd.append('route', short ? 'quick' : route());
-    fd.append('lang', form.dataset.lang!);
-    [...form.elements].forEach((el) => {
-      const i = el as HTMLInputElement;
-      if (i.name && !i.disabled && i.type !== 'file' && i.type !== 'radio') fd.append(i.name, i.value);
-    });
-    photos.forEach((p, i) => fd.append('photos[]', p.blob, `photo-${i + 1}.jpg`));
+    btn.disabled = true; btn.textContent = t.sending;
+    const fd = new FormData(form);
+    fd.delete('files');
+    files.forEach((f) => fd.append('files[]', f));
+    fd.append('lang', lang); fd.append('page', location.pathname);
+    fd.append('title', document.title);
+    try { fd.append('source', sessionStorage.getItem('zim-src') ?? ''); } catch { /* storage unavailable */ }
     try {
       const ref = await send(fd);
-      try { localStorage.removeItem(key); } catch { /* ignore */ }
+      window.dataLayer?.push(kind === 'quote'
+        ? { event: 'generate_lead', service_category: val('service') || 'unspecified', page: location.pathname, language: lang }
+        : { event: 'fault_request_submit', equipment: val('equipment'), page: location.pathname, language: lang });
       show(true, ref);
     } catch {
       show(false, '');
@@ -195,19 +119,22 @@ export function initForm(form: HTMLFormElement, t: Ui, short: boolean) {
     if (good) {
       q('.ref').textContent = ref;
       const dl = q<HTMLElement>('.sent');
-      dl.innerHTML = '';
-      [...form.elements].forEach((el) => {
-        const i = el as HTMLInputElement;
-        if (!i.name || i.disabled || !i.value || ['website', 't0', 'route'].includes(i.name) || i.type === 'file') return;
-        const lab = form.querySelector<HTMLLabelElement>(`label[for="${i.id}"]`)?.firstChild?.textContent ?? i.name;
-        const dt = document.createElement('dt'); dt.textContent = lab;
-        const dd = document.createElement('dd');
-        dd.textContent = i instanceof HTMLSelectElement ? i.selectedOptions[0].text : i.value;
-        dl.append(dt, dd);
+      dl.replaceChildren();
+      const rows: [string, string][] = [
+        [t.labels.service, (field('service') as unknown as HTMLSelectElement | null)?.selectedOptions[0]?.value ? (field('service') as unknown as HTMLSelectElement).selectedOptions[0].text : ''],
+        [t.labels.equipment, val('equipment')], [t.labels.company, val('company')], [t.labels.person, val('person')],
+        [t.labels.phone, val('phone')], [t.labels.email, val('email')], [t.labels.address, val('address')],
+        [t.labels.country, form.querySelector<HTMLInputElement>('[name=country]:checked')?.value ?? ''], [t.labels.message, val('message')],
+      ];
+      rows.forEach(([k, v]) => {
+        if (!v) return;
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
       });
-      if (photos.length) { const dt = document.createElement('dt'); dt.textContent = t.form.photos.replace(/\s*\(.*\)/, ''); const dd = document.createElement('dd'); dd.textContent = String(photos.length); dl.append(dt, dd); }
     }
     result.focus();
   }
   q('.retry').addEventListener('click', () => { result.hidden = true; fail.hidden = true; body.hidden = false; });
 }
+
+document.querySelectorAll<HTMLFormElement>('form.req').forEach(init);

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../content/ui';
+import type { Lang } from '../lib/site';
+const { lang, icon = 'gear', src = '', alt = '' } = Astro.props as { lang: Lang; icon?: string; src?: string; alt?: string };
+---
+{src ? <img class="photo" src={src} alt={alt} loading="lazy" decoding="async" /> : (
+  <div class="photo ph" role="img" aria-label={ui[lang].svc.photo}><Icon name={icon} size={56} /><small>{ui[lang].svc.photo}</small></div>
+)}

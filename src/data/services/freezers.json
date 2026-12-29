@@ -1,0 +1,126 @@
+{
+  "key": "freezers",
+  "group": "cool",
+  "slug": {
+    "lt": "/paslaugos/saldikliu-remontas",
+    "en": "/en/services/commercial-freezer-repair"
+  },
+  "related": [
+    "fridges",
+    "coldrooms"
+  ],
+  "fgas": true,
+  "fault": true,
+  "emergency": true,
+  "image": "",
+  "lt": {
+    "name": "Komerciniai šaldikliai",
+    "formName": "Komercinių šaldiklių priežiūra ir remontas",
+    "short": "Gedimų ir temperatūros palaikymo sutrikimų šalinimas.",
+    "h1": "Komercinių šaldiklių priežiūra ir remontas",
+    "seoTitle": "Komercinių šaldiklių remontas ir priežiūra | Zimintra",
+    "seoDescription": "Komercinių šaldiklių diagnostika, profilaktinė techninė priežiūra ir remontas profesionaliose virtuvėse bei maitinimo įstaigose Baltijos šalyse.",
+    "keywords": "šaldiklių remontas, komercinių šaldiklių remontas, šaldiklių priežiūra, šaldymo įrangos diagnostika",
+    "intro": [
+      "Atliekame komercinių šaldiklių diagnostiką, profilaktinę techninę priežiūrą ir remontą profesionaliose virtuvėse, maitinimo įstaigose bei kituose komerciniuose objektuose.",
+      "Rūpinamės patikimu žemos temperatūros šaldymo įrangos veikimu, padėdami užtikrinti tinkamas produktų laikymo sąlygas ir sumažinti veiklos sutrikimus."
+    ],
+    "equipmentTitle": "Aptarnaujama įranga",
+    "equipment": [
+      "Vertikalūs šaldikliai",
+      "Horizontalūs šaldikliai",
+      "Po stalviršiu montuojami šaldikliai"
+    ],
+    "does": [
+      "Šaldiklių ir šaldymo kontūrų diagnostika",
+      "Profilaktinė techninė priežiūra",
+      "Kondensatorių ir garintuvų valymas",
+      "Šaltnešio nuotėkio diagnostika ir šalinimas",
+      "Kompresorių ir ventiliatorių diagnostika",
+      "Atitirpinimo sistemų diagnostika ir remontas",
+      "Temperatūros jutiklių bei valdiklių keitimas",
+      "Mechaninių ir elektrinių gedimų šalinimas",
+      "Įrangos veikimo parametrų patikrinimas"
+    ],
+    "whenTitle": "Kada reikalingas remontas?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "Nepasiekiama nustatyta temperatūra"
+      },
+      {
+        "icon": "snow",
+        "text": "Per didelis ledo kaupimasis"
+      },
+      {
+        "icon": "power",
+        "text": "Neįprastai ilgas kompresoriaus veikimas"
+      },
+      {
+        "icon": "alert",
+        "text": "Temperatūros ar atitirpinimo klaidos"
+      }
+    ],
+    "whyTitle": "Stabili temperatūra ir patikima įranga",
+    "whyText": "Reguliari šaldiklių priežiūra padeda sumažinti neplanuotų temperatūros svyravimų ir techninių gedimų riziką bei išlaikyti efektyvų įrangos veikimą.",
+    "ctaTitle": "Šaldiklis nepalaiko reikiamos temperatūros?",
+    "ctaText": "Susisiekite su mumis dėl techninės pagalbos.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Commercial freezers",
+    "formName": "Commercial freezer maintenance and repair",
+    "short": "Fixing faults and temperature control problems.",
+    "h1": "Commercial freezer maintenance and repair",
+    "seoTitle": "Commercial freezer repair and maintenance | Zimintra",
+    "seoDescription": "Diagnostics, preventive maintenance and repair of commercial freezers in professional kitchens and catering venues across the Baltic states.",
+    "keywords": "freezer repair, commercial freezer repair, freezer maintenance, refrigeration diagnostics",
+    "intro": [
+      "We diagnose, maintain and repair commercial freezers in professional kitchens, catering venues and other commercial sites.",
+      "We look after the reliable operation of low-temperature equipment, helping keep the right storage conditions and reduce business disruption."
+    ],
+    "equipmentTitle": "Equipment we service",
+    "equipment": [
+      "Upright freezers",
+      "Chest freezers",
+      "Under-counter freezers"
+    ],
+    "does": [
+      "Diagnostics of freezers and refrigeration circuits",
+      "Preventive maintenance",
+      "Cleaning of condensers and evaporators",
+      "Refrigerant leak diagnostics and repair",
+      "Diagnostics of compressors and fans",
+      "Diagnostics and repair of defrost systems",
+      "Replacement of temperature sensors and controllers",
+      "Fixing mechanical and electrical faults",
+      "Check of operating parameters"
+    ],
+    "whenTitle": "When is a repair needed?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "The set temperature is not reached"
+      },
+      {
+        "icon": "snow",
+        "text": "Excessive ice build-up"
+      },
+      {
+        "icon": "power",
+        "text": "The compressor runs unusually long"
+      },
+      {
+        "icon": "alert",
+        "text": "Temperature or defrost errors"
+      }
+    ],
+    "whyTitle": "Stable temperature and reliable equipment",
+    "whyText": "Regular freezer maintenance helps reduce the risk of unplanned temperature swings and technical faults, and keeps the equipment working efficiently.",
+    "ctaTitle": "Is your freezer not holding its temperature?",
+    "ctaText": "Contact us for technical help.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "key": "cleaning",
+  "group": "vent",
+  "slug": {
+    "lt": "/paslaugos/ortakiu-valymas",
+    "en": "/en/services/duct-and-hood-cleaning"
+  },
+  "related": [
+    "filters",
+    "fans",
+    "ahu"
+  ],
+  "fgas": false,
+  "fault": false,
+  "emergency": false,
+  "image": "",
+  "lt": {
+    "name": "Ortakių ir gartraukių valymas",
+    "formName": "Ortakių ir gartraukių valymas",
+    "short": "Profesionalus riebalų ir kitų teršalų šalinimas.",
+    "h1": "Profesionalus ortakių ir gartraukių valymas",
+    "seoTitle": "Ortakių ir gartraukių valymas verslui | Zimintra",
+    "seoDescription": "Profesionalus ortakių, gartraukių ir vėdinimo sistemų valymas restoranuose bei komerciniuose objektuose visose Baltijos šalyse.",
+    "keywords": "ortakių valymas, gartraukių valymas, riebalinių ortakių valymas, restoranų ventiliacijos valymas, vėdinimo sistemų valymas",
+    "intro": [
+      "Atliekame profesionalų vėdinimo sistemų, ortakių ir gartraukių valymą restoranuose, profesionaliose virtuvėse, prekybos centruose bei kituose komerciniuose objektuose Lietuvoje, Latvijoje ir Estijoje.",
+      "Naudodami specializuotą įrangą pašaliname susikaupusius riebalus, dulkes ir kitus teršalus, padėdami užtikrinti efektyvų sistemos veikimą, higieną ir priešgaisrinę saugą."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Riebalinių ortakių valymas",
+      "Virtuvinių gartraukių valymas",
+      "Oro tiekimo ir šalinimo ortakių valymas",
+      "Riebalų filtrų valymas",
+      "Ventiliatorių valymas",
+      "Vėdinimo įrenginių vidinių paviršių valymas",
+      "Sistemos būklės įvertinimas",
+      "Atliktų darbų dokumentavimas ir fotofiksacija"
+    ],
+    "whenTitle": "Kada reikalingas valymas?",
+    "when": [
+      {
+        "icon": "drops",
+        "text": "Susikaupę riebalai ir nešvarumai"
+      },
+      {
+        "icon": "wind",
+        "text": "Sumažėjęs oro srautas"
+      },
+      {
+        "icon": "cloud",
+        "text": "Nemalonūs kvapai"
+      },
+      {
+        "icon": "calendar",
+        "text": "Periodinis profilaktinis valymas"
+      }
+    ],
+    "whyTitle": "Kodėl svarbus reguliarus valymas?",
+    "whyText": "Reguliari vėdinimo sistemų priežiūra padeda sumažinti gaisro riziką, palaikyti higienišką darbo aplinką, išsaugoti sistemos efektyvumą ir išvengti neplanuotų veiklos sutrikimų.",
+    "ctaTitle": "Reikalingas vienkartinis ar periodinis valymas?",
+    "ctaText": "Parengsime pasiūlymą pagal jūsų objekto specifiką ir vėdinimo sistemos apimtį.",
+    "quoteButton": "Gauti valymo pasiūlymą",
+    "ctaButton": "Gauti pasiūlymą"
+  },
+  "en": {
+    "name": "Duct and hood cleaning",
+    "formName": "Duct and hood cleaning",
+    "short": "Professional removal of grease and other contaminants.",
+    "h1": "Professional duct and hood cleaning",
+    "seoTitle": "Duct and hood cleaning for business | Zimintra",
+    "seoDescription": "Professional cleaning of ducts, extraction hoods and ventilation systems in restaurants and commercial sites across the Baltic states.",
+    "keywords": "duct cleaning, hood cleaning, grease duct cleaning, restaurant ventilation cleaning, ventilation system cleaning",
+    "intro": [
+      "We professionally clean ventilation systems, ducts and extraction hoods in restaurants, professional kitchens, shopping centres and other commercial sites in Lithuania, Latvia and Estonia.",
+      "Using specialised equipment we remove built-up grease, dust and other contaminants, helping ensure efficient operation, hygiene and fire safety."
+    ],
+    "equipmentTitle": "",
+    "equipment": [],
+    "does": [
+      "Cleaning of grease ducts",
+      "Cleaning of kitchen extraction hoods",
+      "Cleaning of supply and exhaust ducts",
+      "Cleaning of grease filters",
+      "Cleaning of fans",
+      "Cleaning of the inner surfaces of air handling units",
+      "Assessment of the system condition",
+      "Documentation and photo records of the work done"
+    ],
+    "whenTitle": "When is cleaning needed?",
+    "when": [
+      {
+        "icon": "drops",
+        "text": "Built-up grease and dirt"
+      },
+      {
+        "icon": "wind",
+        "text": "Reduced airflow"
+      },
+      {
+        "icon": "cloud",
+        "text": "Unpleasant odours"
+      },
+      {
+        "icon": "calendar",
+        "text": "Periodic preventive cleaning"
+      }
+    ],
+    "whyTitle": "Why does regular cleaning matter?",
+    "whyText": "Regular maintenance of ventilation systems helps reduce the fire risk, keep the working environment hygienic, preserve system efficiency and avoid unplanned business interruptions.",
+    "ctaTitle": "Need one-off or periodic cleaning?",
+    "ctaText": "We will prepare a quote based on your site and the scope of the ventilation system.",
+    "quoteButton": "Get a cleaning quote",
+    "ctaButton": "Get a quote"
+  }
+}

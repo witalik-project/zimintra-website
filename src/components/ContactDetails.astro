@@ -1,19 +1,25 @@
 ---
 import { company } from '../content/company';
 import { ui } from '../content/ui';
-import Unconf from './Unconf.astro';
 import type { Lang } from '../lib/site';
-const { lang } = Astro.props as { lang: Lang };
+const { lang, full = false } = Astro.props as { lang: Lang; full?: boolean };
 const t = ui[lang].contact;
 ---
 <dl class="contact-card">
-  <dt>{t.owner}</dt>
-  <dd><strong>{company.ownerName.value}</strong>, <Unconf lang={lang}>{company.ownerTitle.value[lang]}</Unconf></dd>
   <dt>{t.phone}</dt>
-  <dd><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><span class="fine">{t.available}</span></dd>
+  <dd><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><span class="emerg">{t.emergency}</span></dd>
   <dt>{t.email}</dt>
-  <dd>
-    <a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a><br />
-    <Unconf lang={lang}><a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></Unconf> <span class="fine">({t.general})</span>
-  </dd>
+  <dd><a class="mail" href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></dd>
+  {full && <><dt>{t.area}</dt><dd class="areas">{ui[lang].footer.areas}</dd></>}
 </dl>
+{full && (
+  <div class="details">
+    <h2 class="h-small">{t.details}</h2>
+    <p><b>{company.name.value}</b></p>
+    <dl>
+      <dt>{t.code}</dt><dd>{company.companyCode.value || `[${t.code}]`}</dd>
+      <dt>{t.vat}</dt><dd>{company.vatCode.value || `[${t.vat}]`}</dd>
+      <dt>{t.address}</dt><dd>{company.address.value || `[${t.address}]`}</dd>
+    </dl>
+  </div>
+)}

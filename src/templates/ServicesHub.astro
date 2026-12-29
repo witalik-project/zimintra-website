@@ -1,19 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
+import ServicesList from '../components/ServicesList.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { routes, type Lang } from '../lib/site';
 import { ui } from '../content/ui';
 const { lang } = Astro.props as { lang: Lang };
 const meta = {
-  lt: { title: 'Paslaugos: vėdinimas, kondicionavimas, šaldymas | Zimintra', description: 'Šešios paslaugos: ortakių valymas, ventiliatorių ir ozonatorių priežiūra, šaldymo ir kondicionavimo remontas, valymas po statybų, avarinis reagavimas.', h1: 'Paslaugos', lead: 'Valome, prižiūrime ir remontuojame vėdinimo, oro kondicionavimo ir šaldymo sistemas Lietuvoje, Latvijoje ir Estijoje.' },
-  en: { title: 'Services: ventilation, air conditioning, refrigeration | Zimintra', description: 'Six services: duct cleaning, fan and ozonator maintenance, refrigeration and air conditioning repair, post-construction cleaning, emergency response.', h1: 'Services', lead: 'We clean, maintain and repair ventilation, air conditioning and refrigeration systems in Lithuania, Latvia and Estonia.' },
+  lt: { title: 'Paslaugos: vėdinimo, šaldymo ir kondicionavimo priežiūra | Zimintra', description: 'Ortakių ir gartraukių valymas, ventiliatorių, AHU ir ozonatorių priežiūra, filtrų keitimas, kondicionierių, šaldytuvų, šaldiklių ir šaldymo kamerų remontas. Avarinis servisas 24/7.' },
+  en: { title: 'Services: ventilation, refrigeration and air conditioning | Zimintra', description: 'Duct and hood cleaning, fan, AHU and ozonator maintenance, filters, air conditioners, refrigerators, freezers and cold rooms. Emergency service 24/7.' },
 }[lang];
 const crumbs = [{ name: ui[lang].nav.services, path: routes.services[lang] }];
 ---
 <Base lang={lang} title={meta.title} description={meta.description} paths={routes.services} crumbs={crumbs}>
-  <PageHero lang={lang} h1={meta.h1} lead={meta.lead} crumbs={[{ label: ui[lang].nav.services }]} />
-  <ServicesGrid lang={lang} tone={1} heading={false} />
-  <ContactSection lang={lang} tone={6} />
+  <section class="band tone-0 page-hero compact">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={ui[lang].breadcrumb}><ol><li><a href={routes.home[lang]}>{ui[lang].home}</a></li><li><span aria-current="page">{ui[lang].nav.services}</span></li></ol></nav>
+      <h1>{ui[lang].services.h2}</h1>
+      <p class="lead">{ui[lang].services.lead}</p>
+    </div>
+  </section>
+  <section class="band tone-1 flush"><div class="wrap"><ServicesList lang={lang} /></div></section>
+  <ContactSection lang={lang} tone={5} />
 </Base>

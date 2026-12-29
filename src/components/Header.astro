@@ -10,7 +10,6 @@ const t = ui[lang];
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   [t.nav.services, routes.services[lang]],
-  [t.nav.cases, routes.cases[lang]],
   [t.nav.about, routes.about[lang]],
   [t.nav.contact, routes.contact[lang]],
 ] as const;

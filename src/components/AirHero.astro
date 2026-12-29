@@ -1,50 +1,68 @@
 ---
 import { air } from '../content/air';
-import { hero } from '../content/hero';
-import { href, isTestBuild, routes, serviceSlugs, type Lang } from '../lib/site';
+import { href, routes, serviceSlugs, type Lang } from '../lib/site';
+import { company } from '../content/company';
 const { lang } = Astro.props as { lang: Lang };
 const t = air[lang];
-const h = hero[lang];
 const contact = href(routes.contact[lang]);
+const branches = [['vent', t.vent], ['cool', t.cool]] as const;
 ---
-<section class="air band tone-0" id="oro-kelias" aria-label={h.h1}>
-  <div class="air-sticky">
-    <canvas class="air-canvas" aria-hidden="true"></canvas>
-    <div class="air-intro">
-      <h1>{h.h1}</h1>
-      <p class="lede">{h.lede}</p>
+<section class="air band tone-0" id="oro-kelias" aria-labelledby="air-h1" data-contact={contact} data-sw-vent={t.vent.sw} data-sw-cool={t.cool.sw}>
+  <div class="air-grid">
+    <div class="air-top">
+      <h1 id="air-h1">{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
       <div class="actions">
-        <a class="btn btn-fault" href={`${contact}#gedimas`}>{h.report}</a>
-        <a class="btn btn-ghost" href={`${contact}#pasiulymas`}>{h.quote}</a>
+        <a class="btn btn-solid btn-big" href={`${contact}#uzklausa`} data-open="quote">{t.quote}</a>
+        <a class="btn btn-ghost btn-big" href={`tel:${company.phoneTel.value}`}>{t.call}</a>
+      </div>
+      <div class="branch-tabs">
+        {branches.map(([k, b], i) => (
+          <button type="button" class="branch-tab" data-branch={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <b>{b.tab}</b><small>{b.tabNote}</small>
+          </button>
+        ))}
       </div>
     </div>
-    <div class="tags" aria-hidden="true">
-      {t.stages.map((s, i) => i > 0 && <span class="tag3d" data-stage={i} data-anchor={s.anchor}>{s.name}</span>)}
-    </div>
-    <div class="air-bottom">
-      <ol class="air-steps">
-        {t.stages.map((s, i) => i > 0 && (
-          <li class="air-step" data-stage={i}>
-            <h2>{s.name}</h2>
-            <p>{s.text}</p>
-            {s.service && <a class="more" href={href(serviceSlugs[s.service][lang])}>{h.moreAbout}</a>}
-            {i === 7 && <p class="step-cta"><a class="btn btn-fault" href={`${contact}#gedimas`}>{h.report}</a></p>}
-          </li>
-        ))}
-      </ol>
+
+    <div class="air-view">
+      <div class="air-stage">
+      <canvas class="air-canvas" role="img" aria-label={t.sceneLabel}></canvas>
+      <span class="tag3d" aria-hidden="true"></span>
+      <p class="hud" hidden aria-hidden="true"><span>{t.temp}</span> <b></b></p>
+      </div>
       <div class="stop">
         <button type="button" class="switch stop-switch" role="switch" aria-checked="false">
           <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-          <span class="switch-text">{t.stop.label}</span>
+          <span class="switch-text">{t.vent.sw}</span>
         </button>
+        <small class="sim-note">{t.sim}</small>
         <div class="stop-msg" hidden>
-          <p>{t.stop.msg}</p>
-          <a class="btn btn-fault" href={`${contact}?part=fan#gedimas`}>{t.stop.report}</a>
+          <p></p>
+          <a class="btn btn-solid" href={`${contact}#gedimas`} data-open="fault">{t.report}</a>
         </div>
       </div>
     </div>
-    <div class="rail" role="group" aria-label={t.rail}>
-      {t.stages.map((s, i) => <button type="button" class={i === 0 ? 'now' : ''} aria-label={s.name} title={s.name}><span></span></button>)}
+
+    <div class="air-bottom">
+      {branches.map(([k, b]) => (
+        <div class="branch-panel" data-branch={k} hidden={k !== 'vent'}>
+          <ol class="air-steps" aria-label={t.steps}>
+            {b.stages.map((s, i) => (
+              <li class={`air-step${k === 'vent' && i === 0 ? ' on' : ''}`} data-name={s.name} data-anchor={s.anchor} data-cons={s.cons} data-service={s.service} data-t0={s.t?.[0]} data-t1={s.t?.[1]}>
+                <h2>{s.name}</h2>
+                <p>{s.text}</p>
+                <a class="more" href={href(serviceSlugs[s.service][lang])}>{t.more}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <div class="air-ctl">
+        <button type="button" class="air-prev" aria-label={t.prev}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dots" role="group" aria-label={t.steps}></div>
+        <button type="button" class="air-next" aria-label={t.next}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
   </div>
 </section>

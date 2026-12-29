@@ -1,168 +1,104 @@
 ---
 import { ui } from '../content/ui';
-import { hero, partIds } from '../content/hero';
 import { services } from '../content/services';
 import { company } from '../content/company';
-import Lbl from './Lbl.astro';
 import { href, isTestBuild, routes, type Lang } from '../lib/site';
-const { lang, mode = 'full', presetService = '' } = Astro.props as { lang: Lang; mode?: 'full' | 'short'; presetService?: string };
-const t = ui[lang].form;
-const short = mode === 'short';
-const id = (n: string) => `${mode}-${n}`;
+import Icon from './Icon.astro';
+const { lang, kind, uid, service = '' } = Astro.props as { lang: Lang; kind: 'quote' | 'fault'; uid: string; service?: string };
+const f = ui[lang].forms;
+const t = f[kind];
+const opts = [...services.map((s) => [s.key, s[lang].formName] as const), ['maintenance', f.serviceExtra[0]] as const, ['other', f.serviceExtra[1]] as const];
+const quote = kind === 'quote';
 ---
-<form class={`req req-${mode}`} data-mode={mode} data-lang={lang} data-service={presetService} novalidate id={short ? 'req-short' : 'gedimas'}
-  data-phone={company.phone.value} data-email={company.emailOwner.value}
-  data-test={t.test} data-draft={t.draft}>
-  <noscript><p class="fine">{ui[lang].contact.lead} <a href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a>, <a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a></p></noscript>
+<form class="req" id={uid} data-kind={kind} data-lang={lang} data-service={service} novalidate>
+  <noscript><p class="fine"><a href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a>, <a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></p></noscript>
   <div class="form-body">
-    <p class="err-summary" role="alert" hidden tabindex="-1"></p>
-
-    {!short && (
-      <fieldset class="route">
-        <legend>{t.route}</legend>
-        <label class="route-opt"><input type="radio" name="route" value="urgent" checked /><span><b>{t.urgent}</b><small>{t.urgentHint}</small></span></label>
-        <label class="route-opt" id="pasiulymas"><input type="radio" name="route" value="quote" /><span><b>{t.quote}</b><small>{t.quoteHint}</small></span></label>
-      </fieldset>
+    <h3 class="form-h" data-form-title>{!quote && <Icon name="warn" />}<span>{t.h}</span></h3>
+    {!quote && (
+      <div class="fault-box"><span>{(t as typeof f.fault).box}</span><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><small>{(t as typeof f.fault).boxNote}</small></div>
     )}
-
-    <p class="call-note" data-for="urgent">{t.urgentNote} <a href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
-
+    <p class="err-summary" role="alert" hidden tabindex="-1"></p>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-    <input type="hidden" name="t0" />
+    <input type="hidden" name="t0" /><input type="hidden" name="kind" value={kind} />
 
-    {short ? (
-      <div class="field" data-for="both">
-        <Lbl id={id('message')} text={t.what} />
-        <textarea id={id('message')} name="message" rows="3" required aria-describedby={id('message-err')}></textarea>
-        <p class="err" id={id('message-err')} hidden></p>
+    {quote ? (
+      <div class="field">
+        <label for={`service-${uid}`}>{f.quote.service}</label>
+        <select id={`service-${uid}`} name="service">
+          <option value="">{f.quote.servicePh}</option>
+          {opts.map(([k, n]) => <option value={k}>{n}</option>)}
+        </select>
       </div>
     ) : (
-      <>
-        <div class="field" data-for="urgent">
-          <Lbl id={id('what')} text={t.what} />
-          <select id={id('what')} name="what" required aria-describedby={id('what-err')}>
-            <option value=""></option>
-            {ui[lang].finder.options.map((o) => <option value={o.id}>{o.label}</option>)}
-          </select>
-          <p class="err" id={id('what-err')} hidden></p>
-        </div>
-        <div class="field" data-for="urgent">
-          <Lbl id={id('part')} text={t.part} opt={t.optional} />
-          <select id={id('part')} name="part">
-            <option value="">{t.partAny}</option>
-            {partIds.map((p) => <option value={p}>{hero[lang].parts[p].name}</option>)}
-          </select>
-        </div>
-        <div class="field" data-for="quote">
-          <Lbl id={id('service')} text={t.service} />
-          <select id={id('service')} name="service" required aria-describedby={id('service-err')}>
-            <option value=""></option>
-            {services.map((s) => <option value={s.key}>{s.text[lang].name}</option>)}
-          </select>
-          <p class="err" id={id('service-err')} hidden></p>
-        </div>
-        <div class="field" data-for="quote">
-          <Lbl id={id('premises')} text={t.premises} opt={t.optional} />
-          <select id={id('premises')} name="premises">
-            <option value=""></option>
-            {t.premisesOpts.map((o) => <option>{o}</option>)}
-          </select>
-        </div>
-        <div class="field-row" data-for="both">
-          <div class="field">
-            <Lbl id={id('country')} text={t.country} />
-            <select id={id('country')} name="country" required aria-describedby={id('country-err')}>
-              <option value=""></option>
-              {t.countries.map((c) => <option>{c}</option>)}
-            </select>
-            <p class="err" id={id('country-err')} hidden></p>
-          </div>
-          <div class="field">
-            <Lbl id={id('city')} text={t.city} />
-            <input id={id('city')} name="city" type="text" autocomplete="address-level2" required aria-describedby={id('city-err')} />
-            <p class="err" id={id('city-err')} hidden></p>
-          </div>
-        </div>
-        <div class="field" data-for="urgent">
-          <Lbl id={id('address')} text={t.address} />
-          <input id={id('address')} name="address" type="text" autocomplete="street-address" required aria-describedby={id('address-err')} />
-          <p class="err" id={id('address-err')} hidden></p>
-        </div>
-        <div class="field" data-for="quote">
-          <Lbl id={id('when')} text={t.when} opt={t.optional} />
-          <input id={id('when')} name="when" type="text" />
-        </div>
-        <div class="field" data-for="both">
-          <Lbl id={id('message')} text={t.message} opt={t.optional} />
-          <textarea id={id('message')} name="message" rows="4"></textarea>
-        </div>
-      </>
+      <div class="field">
+        <label for={`equipment-${uid}`}>{f.fault.equipment} <span aria-hidden="true">*</span></label>
+        <select id={`equipment-${uid}`} name="equipment" required aria-describedby={`equipment-err-${uid}`}>
+          <option value="">{f.fault.equipmentPh}</option>
+          {f.equipment.map((o) => <option>{o}</option>)}
+        </select>
+        <p class="err" id={`equipment-err-${uid}`} hidden></p>
+      </div>
     )}
-
-    <div class="field-row" data-for="both">
+    <div class="field"><label for={`company-${uid}`}>{f.quote.company}</label><input id={`company-${uid}`} name="company" type="text" autocomplete="organization" placeholder={f.quote.companyPh} /></div>
+    <div class="field"><label for={`person-${uid}`}>{f.quote.person}</label><input id={`person-${uid}`} name="person" type="text" autocomplete="name" placeholder={f.quote.personPh} /></div>
+    <div class="field-row">
       <div class="field">
-        <Lbl id={id('name')} text={t.name} opt={t.optional} />
-        <input id={id('name')} name="name" type="text" autocomplete="name" aria-describedby={id('name-err')} />
-        <p class="err" id={id('name-err')} hidden></p>
+        <label for={`phone-${uid}`}>{f.quote.phone}{!quote && <> <span aria-hidden="true">*</span></>}</label>
+        <input id={`phone-${uid}`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder={f.quote.phonePh} aria-describedby={`phone-err-${uid}`} />
+        <p class="err" id={`phone-err-${uid}`} hidden></p>
       </div>
-      {!short && (
-        <div class="field" data-for="quote">
-          <Lbl id={id('company')} text={t.company} opt={t.optional} />
-          <input id={id('company')} name="company" type="text" autocomplete="organization" />
-        </div>
-      )}
-    </div>
-    <div class="field-row" data-for="both">
-      <div class="field">
-        <Lbl id={id('phone')} text={t.phone} />
-        <input id={id('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby={id('phone-err')} />
-        <p class="err" id={id('phone-err')} hidden></p>
-      </div>
-      {!short && (
+      {quote && (
         <div class="field">
-          <Lbl id={id('email')} text={t.email} />
-          <input id={id('email')} name="email" type="email" autocomplete="email" aria-describedby={id('email-err')} />
-          <p class="err" id={id('email-err')} hidden></p>
+          <label for={`email-${uid}`}>{f.quote.email}</label>
+          <input id={`email-${uid}`} name="email" type="email" autocomplete="email" placeholder={f.quote.emailPh} aria-describedby={`email-err-${uid}`} />
+          <p class="err" id={`email-err-${uid}`} hidden></p>
         </div>
       )}
     </div>
-    {!short && <p class="fine" data-for="quote">{t.contactHint}</p>}
-
-    {!short && (
-      <div class="field photos" data-for="both">
-        <label for={id('photos')}>{t.photos}</label>
-        <input id={id('photos')} name="photos" type="file" accept="image/*" multiple />
-        <p class="fine">{t.photosHint}</p>
-        <ul class="thumbs" role="list"></ul>
-        <p class="err" id={id('photos-err')} hidden></p>
+    {quote ? (
+      <fieldset class="field radios"><legend>{f.quote.country}</legend>
+        {f.countries.map((c) => <label><input type="radio" name="country" value={c} /><span>{c}</span></label>)}
+      </fieldset>
+    ) : (
+      <div class="field">
+        <label for={`address-${uid}`}>{f.fault.address} <span aria-hidden="true">*</span></label>
+        <input id={`address-${uid}`} name="address" type="text" autocomplete="street-address" placeholder={f.fault.addressPh} required aria-describedby={`address-err-${uid}`} />
+        <p class="err" id={`address-err-${uid}`} hidden></p>
       </div>
     )}
-
-    <p class="fine">{t.gdpr} <a href={href(routes.privacy[lang])}>{ui[lang].footer.privacy}</a></p>
-    {isTestBuild && <p class="test-note">{t.test}</p>}
-    <button type="submit" class="btn btn-solid submit">{t.send}</button>
+    <div class="field">
+      <label for={`message-${uid}`}>{t.message} <span aria-hidden="true">*</span></label>
+      <textarea id={`message-${uid}`} name="message" rows="4" placeholder={t.messagePh} required aria-describedby={`message-err-${uid}`}></textarea>
+      <p class="err" id={`message-err-${uid}`} hidden></p>
+    </div>
+    <div class="field attach">
+      <label class="attach-btn" for={`files-${uid}`}><Icon name="clip" size={18} /> {f.attach}</label>
+      <input class="sr-only" id={`files-${uid}`} name="files" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" />
+      <small class="fine">{f.attachHint}</small>
+      <ul class="files" role="list"></ul>
+      <p class="err" id={`files-err-${uid}`} hidden></p>
+    </div>
+    {quote && <p class="fine">{f.hint}</p>}
+    <p class="fine">{f.gdpr} <a href={href(routes.privacy[lang])}>{ui[lang].footer.privacy}</a></p>
+    {isTestBuild && <p class="test-note">{f.test}</p>}
+    <button type="submit" class="btn btn-solid btn-big submit">{t.send}</button>
   </div>
-
   <div class="form-result" hidden aria-live="polite" tabindex="-1">
     <div class="res-ok" hidden>
-      <h3>{t.success.h}</h3>
-      <p>{t.success.ref}: <strong class="ref"></strong></p>
-      <p class="sent-h">{t.success.sent}</p>
+      <h3>{f.success[kind]}</h3>
+      <p>{f.success.ref}: <strong class="ref"></strong></p>
+      <p class="sent-h">{f.success.sent}</p>
       <dl class="sent"></dl>
-      <p>{t.success.next}</p>
+      <p>{f.success.next}</p>
       <p class="call-note"><a href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
-      {isTestBuild && <p class="test-note">{t.test}</p>}
+      {isTestBuild && <p class="test-note">{f.test}</p>}
     </div>
     <div class="res-fail" hidden>
-      <h3>{t.failure.h}</h3>
-      <p>{t.failure.p}</p>
-      <p><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><br /><a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a></p>
-      <button type="button" class="btn btn-line retry">{t.failure.retry}</button>
+      <h3>{f.failure.h}</h3>
+      <p>{f.failure.p}</p>
+      <p><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a><br /><a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></p>
+      <button type="button" class="btn btn-line retry">{f.failure.retry}</button>
     </div>
   </div>
 </form>
-<script>
-  import { initForm } from '../scripts/form';
-  import { ui } from '../content/ui';
-  document.querySelectorAll<HTMLFormElement>('form.req').forEach((f) => initForm(f, ui[f.dataset.lang as 'lt' | 'en'], f.dataset.mode === 'short'));
-</script>
+<script>import '../scripts/form';</script>

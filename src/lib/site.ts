@@ -10,18 +10,11 @@ export const href = (path: string) => `${base}${path === '/' ? '/' : path}`;
 export const routes = {
   home: { lt: '/', en: '/en/' },
   services: { lt: '/paslaugos', en: '/en/services' },
-  cases: { lt: '/projektai', en: '/en/cases' },
   about: { lt: '/apie-mus', en: '/en/about' },
   contact: { lt: '/kontaktai', en: '/en/contact' },
   privacy: { lt: '/privatumas', en: '/en/privacy' },
 } as const;
 
-export const serviceSlugs = {
-  cleaning: { lt: '/paslaugos/ortakiu-valymas', en: '/en/services/duct-and-hood-cleaning' },
-  fans: { lt: '/paslaugos/ventiliatoriai-ir-vedinimo-irenginiai', en: '/en/services/fans-and-air-handling-units' },
-  ozonators: { lt: '/paslaugos/ozonatoriai', en: '/en/services/ozonators' },
-  cooling: { lt: '/paslaugos/saldymas-ir-kondicionavimas', en: '/en/services/refrigeration-and-air-conditioning' },
-  postconstruction: { lt: '/paslaugos/valymas-po-statybu', en: '/en/services/post-construction-cleaning' },
-  emergency: { lt: '/paslaugos/avarinis-reagavimas', en: '/en/services/emergency-response' },
-} as const;
-export type ServiceKey = keyof typeof serviceSlugs;
+export type ServiceKey = 'cleaning' | 'fans' | 'ahu' | 'ozonators' | 'filters' | 'ac' | 'fridges' | 'freezers' | 'coldrooms';
+const raw = import.meta.glob<{ key: ServiceKey; slug: { lt: string; en: string } }>('../data/services/*.json', { eager: true, import: 'default' });
+export const serviceSlugs = Object.fromEntries(Object.values(raw).map((d) => [d.key, d.slug])) as Record<ServiceKey, { lt: string; en: string }>;

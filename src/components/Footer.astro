@@ -1,39 +1,41 @@
 ---
 import Logo from './Logo.astro';
-import Unconf from './Unconf.astro';
 import { company } from '../content/company';
 import { ui } from '../content/ui';
-import { href, routes, serviceSlugs, type Lang } from '../lib/site';
-import { services } from '../content/services';
-const { lang } = Astro.props as { lang: Lang };
+import { href, routes, type Lang } from '../lib/site';
+const { lang, paths } = Astro.props as { lang: Lang; paths: { lt: string; en: string } };
 const t = ui[lang];
+const f = t.footer;
 ---
 <footer class="site-footer">
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href={href(routes.home[lang])} aria-label="Zimintra"><Logo /></a>
-      <p class="fine">{t.footer.areas}. {t.footer.hours}.</p>
-      <p><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></p>
-      <p><a href={`mailto:${company.emailOwner.value}`}>{company.emailOwner.value}</a></p>
+      <p class="fine">{f.tag}</p>
+      <p><a class="emerg" href={`tel:${company.phoneTel.value}`}>{f.emergency}</a></p>
     </div>
-    <nav aria-label={t.nav.services}>
+    <nav aria-label={f.nav}>
+      <h2 class="foot-h">{f.nav}</h2>
       <ul>
-        {services.map((s) => <li><a href={href(serviceSlugs[s.key][lang])}>{s.text[lang].name}</a></li>)}
-      </ul>
-    </nav>
-    <nav aria-label="Zimintra">
-      <ul>
-        <li><a href={href(routes.cases[lang])}>{t.nav.cases}</a></li>
+        <li><a href={href(routes.services[lang]) + '#vedinimas'}>{f.ventilation}</a></li>
+        <li><a href={href(routes.services[lang]) + '#saldymas'}>{f.cooling}</a></li>
         <li><a href={href(routes.about[lang])}>{t.nav.about}</a></li>
         <li><a href={href(routes.contact[lang])}>{t.nav.contact}</a></li>
-        <li><a href={href(routes.privacy[lang])}>{t.footer.privacy}</a></li>
       </ul>
     </nav>
-    <div class="fine">
-      <p>{company.name.value}</p>
-      <p>{t.footer.code}: <Unconf lang={lang}>{company.companyCode.value || '—'}</Unconf></p>
-      <p>{t.footer.address}: <Unconf lang={lang}>{company.address.value || '—'}</Unconf></p>
-      <p>© {new Date().getFullYear()} {company.name.value}. {t.footer.rights}.</p>
+    <div>
+      <h2 class="foot-h">{f.contacts}</h2>
+      <ul>
+        <li><a class="big-phone" href={`tel:${company.phoneTel.value}`}>{company.phone.value}</a></li>
+        <li><a href={`mailto:${company.emailGeneral.value}`}>{company.emailGeneral.value}</a></li>
+        <li class="fine">{company.name.value}</li>
+        <li class="fine">{f.areas}</li>
+        <li class="foot-lang"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><a href={href(paths.lt)} hreflang="lt" lang="lt" aria-current={lang === 'lt' ? 'true' : undefined}>LT</a> / <a href={href(paths.en)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a></li>
+      </ul>
     </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p class="fine">© {new Date().getFullYear()} {company.name.value}. {f.rights}.</p>
+    <p><a class="fine" href={href(routes.privacy[lang])}>{f.privacy}</a> · <button type="button" class="btn-quiet fine" data-consent-open>{f.cookies}</button></p>
   </div>
 </footer>

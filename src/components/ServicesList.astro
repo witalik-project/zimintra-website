@@ -1,0 +1,26 @@
+---
+import { services, groupNames, type Group } from '../content/services';
+import { href, serviceSlugs, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const of = (g: Group) => services.filter((s) => s.group === g);
+const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<div class="svc">
+  {(['vent', 'cool'] as const).map((g) => (
+    <section class={`svc-group svc-${g}`} id={g === 'vent' ? 'vedinimas' : 'saldymas'} aria-labelledby={`g-${g}`}>
+      <div class="svc-art" aria-hidden="true">
+        {g === 'vent' ? (
+          <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="30" cy="30" r="20"/><path d="M30 10v40M10 30h40M16 16l28 28M44 16L16 44" opacity=".6"/><path d="M52 22h50M52 38h50" /><path d="M64 14c8 0 8 8 16 8s8-8 16-8M64 46c8 0 8-8 16-8s8 8 16 8" opacity=".5"/></svg>
+        ) : (
+          <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="translate(34 30)"><path d="M0-22v44M-19-11l38 22M-19 11l38-22"/><path d="M-5-17l5 4 5-4M-5 17l5-4 5 4M-18-4l1 6-6 1M18 4l-1-6 6-1M-18 4l1-6-6-1M18-4l-1 6 6 1" opacity=".7"/></g><path d="M70 14h36v32H70zM70 30h36M78 14v-6h20v6" opacity=".7"/></svg>
+        )}
+      </div>
+      <h2 id={`g-${g}`}>{groupNames[lang][g]}</h2>
+      <ul class="svc-list">
+        {of(g).map((s) => (
+          <li><a href={href(serviceSlugs[s.key][lang])}><span class="svc-text"><b>{s[lang].name}</b><small>{s[lang].short}</small></span><span class="svc-go" set:html={arrow}></span></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

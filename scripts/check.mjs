@@ -9,7 +9,7 @@ const fail = (page, msg) => errors.push(`${page}: ${msg}`);
 
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(dist);
-const pages = files.filter((f) => f.endsWith('.html'));
+const pages = files.filter((f) => f.endsWith('.html') && !f.includes('/admin/'));
 
 const titles = new Map(), descs = new Map(), canon = new Map(), alts = new Map();
 const text = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
@@ -32,7 +32,7 @@ for (const f of pages) {
     alts.set(can[0], Object.fromEntries(text(html, /<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g).length ? [...html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]) : []));
   }
   if (target === 'hostinger') {
-    if (/noindex/.test(html)) fail(name, 'noindex in production build');
+    if (name !== '404.html' && /noindex/.test(html)) fail(name, 'noindex in production build');
     if (/unconf-tag/.test(html)) fail(name, 'unconfirmed placeholder in production build');
   }
   for (const m of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {

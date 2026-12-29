@@ -1,0 +1,140 @@
+{
+  "key": "coldrooms",
+  "group": "cool",
+  "slug": {
+    "lt": "/paslaugos/saldymo-kameru-remontas",
+    "en": "/en/services/cold-room-repair"
+  },
+  "related": [
+    "fridges",
+    "freezers"
+  ],
+  "fgas": true,
+  "fault": true,
+  "emergency": true,
+  "image": "",
+  "lt": {
+    "name": "Šaldymo ir užšaldymo kameros",
+    "formName": "Šaldymo kamerų priežiūra ir remontas",
+    "short": "Šaldymo agregatų ir automatikos priežiūra.",
+    "h1": "Pliusinių ir minusinių šaldymo kamerų priežiūra bei remontas",
+    "seoTitle": "Šaldymo ir užšaldymo kamerų remontas | Zimintra",
+    "seoDescription": "Šaldymo ir užšaldymo kamerų diagnostika, agregatų, automatikos bei šaldymo sistemų priežiūra ir remontas visose Baltijos šalyse.",
+    "keywords": "šaldymo kamerų remontas, šaldymo kamerų priežiūra, užšaldymo kamerų remontas, šaldymo agregatų remontas",
+    "intro": [
+      "Atliekame pliusinių ir minusinių temperatūrų šaldymo kamerų diagnostiką, profilaktinę techninę priežiūrą bei remontą visose Baltijos šalyse.",
+      "Užtikriname profesionalią šaldymo agregatų, temperatūros valdymo sistemų ir kitų įrangos komponentų priežiūrą, padėdami išlaikyti tinkamas produkcijos laikymo sąlygas."
+    ],
+    "equipmentTitle": "Aptarnaujama įranga",
+    "equipment": [
+      {
+        "name": "Pliusinės šaldymo kameros",
+        "text": "Skirtos atvėsintų produktų laikymui kontroliuojamoje teigiamos temperatūros aplinkoje."
+      },
+      {
+        "name": "Minusinės šaldymo kameros",
+        "text": "Skirtos užšaldytų produktų laikymui kontroliuojamoje neigiamos temperatūros aplinkoje."
+      }
+    ],
+    "does": [
+      "Šaldymo kamerų techninės būklės vertinimas",
+      "Periodinė profilaktinė priežiūra",
+      "Šaldymo agregatų diagnostika ir remontas",
+      "Kompresorių, kondensatorių ir garintuvų priežiūra",
+      "Šaltnešio nuotėkio diagnostika ir šalinimas",
+      "Šaldymo kontūrų remontas",
+      "Temperatūros jutiklių ir valdiklių diagnostika",
+      "Atitirpinimo sistemų priežiūra",
+      "Automatikos parametrų nustatymas",
+      "Sugedusių komponentų keitimas",
+      "Sistemos veikimo patikrinimas po remonto"
+    ],
+    "whenTitle": "Kada reikalinga techninė pagalba?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "Kameroje kyla temperatūra"
+      },
+      {
+        "icon": "snow",
+        "text": "Sutriko atitirpinimo procesas"
+      },
+      {
+        "icon": "wind",
+        "text": "Neveikia ventiliatoriai"
+      },
+      {
+        "icon": "power",
+        "text": "Sustojo šaldymo agregatas"
+      }
+    ],
+    "whyTitle": "Verslo veiklos tęstinumas",
+    "whyText": "Šaldymo kamerų gedimai gali turėti tiesioginės įtakos produkcijos laikymo sąlygoms ir verslo veiklai. Profesionali profilaktinė priežiūra ir savalaikė diagnostika padeda sumažinti tokių sutrikimų riziką.",
+    "ctaTitle": "Reikalinga skubi pagalba?",
+    "ctaText": "Kreipkitės dėl šaldymo kameros diagnostikos, remonto arba periodinės techninės priežiūros.",
+    "quoteButton": "Gauti pasiūlymą",
+    "ctaButton": "Pateikti užklausą"
+  },
+  "en": {
+    "name": "Cold and freezer rooms",
+    "formName": "Cold room maintenance and repair",
+    "short": "Maintenance of refrigeration units and automation.",
+    "h1": "Maintenance and repair of chilled and frozen cold rooms",
+    "seoTitle": "Cold and freezer room repair | Zimintra",
+    "seoDescription": "Diagnostics, maintenance and repair of refrigeration units, automation and systems for chilled and frozen cold rooms across the Baltic states.",
+    "keywords": "cold room repair, cold room maintenance, freezer room repair, refrigeration unit repair",
+    "intro": [
+      "We diagnose, maintain and repair chilled (positive temperature) and frozen (negative temperature) cold rooms across all the Baltic states.",
+      "We provide professional care for refrigeration units, temperature control systems and other equipment, helping keep the right storage conditions for your products."
+    ],
+    "equipmentTitle": "Equipment we service",
+    "equipment": [
+      {
+        "name": "Chilled cold rooms",
+        "text": "For storing chilled products in a controlled positive-temperature environment."
+      },
+      {
+        "name": "Frozen cold rooms",
+        "text": "For storing frozen products in a controlled negative-temperature environment."
+      }
+    ],
+    "does": [
+      "Assessment of the technical condition of cold rooms",
+      "Periodic preventive maintenance",
+      "Diagnostics and repair of refrigeration units",
+      "Maintenance of compressors, condensers and evaporators",
+      "Refrigerant leak diagnostics and repair",
+      "Repair of refrigeration circuits",
+      "Diagnostics of temperature sensors and controllers",
+      "Maintenance of defrost systems",
+      "Setting automation parameters",
+      "Replacement of faulty components",
+      "System check after repair"
+    ],
+    "whenTitle": "When is technical help needed?",
+    "when": [
+      {
+        "icon": "thermo",
+        "text": "The temperature in the room is rising"
+      },
+      {
+        "icon": "snow",
+        "text": "The defrost process has failed"
+      },
+      {
+        "icon": "wind",
+        "text": "The fans do not work"
+      },
+      {
+        "icon": "power",
+        "text": "The refrigeration unit has stopped"
+      }
+    ],
+    "whyTitle": "Business continuity",
+    "whyText": "Cold room faults can directly affect product storage conditions and your business. Professional preventive maintenance and timely diagnostics help reduce the risk of such disruptions.",
+    "ctaTitle": "Need urgent help?",
+    "ctaText": "Contact us for cold room diagnostics, repair or periodic maintenance.",
+    "quoteButton": "Get a quote",
+    "ctaButton": "Send a request"
+  }
+}

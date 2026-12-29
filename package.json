@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check.mjs",
+    "build": "astro build && node scripts/postbuild.mjs && node scripts/check.mjs",
     "build:github": "SITE_TARGET=github astro build && SITE_TARGET=github node scripts/check.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "build:hostinger": "SITE_TARGET=hostinger astro build && SITE_TARGET=hostinger node scripts/check.mjs"
+    "build:hostinger": "SITE_TARGET=hostinger astro build && SITE_TARGET=hostinger node scripts/postbuild.mjs && SITE_TARGET=hostinger node scripts/check.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
