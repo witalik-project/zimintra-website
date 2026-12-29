@@ -22,7 +22,7 @@ const forIcons = ['wind', 'stack', 'box', 'gear'];
         {m.p.map((x) => <p class="lead">{x}</p>)}
         <p class="lead strong">{m.closing}</p>
       </div>
-      <Photo lang={lang} icon="gear" />
+      <Photo lang={lang} icon="gear" src={m.heroImage} alt={m.h1} />
     </div>
   </section>
   <section class="band tone-1">
@@ -46,7 +46,7 @@ const forIcons = ['wind', 'stack', 'box', 'gear'];
     <div class="wrap">
       <h2>{m.forH}</h2>
       <ul class="for-grid">
-        {m.forList.map((x, i) => <li><Photo lang={lang} icon={forIcons[i]} /><b>{x}</b></li>)}
+        {m.forList.map((x, i) => <li><Photo lang={lang} icon={forIcons[i]} src={x.image} alt={x.name} /><b>{x.name}</b></li>)}
       </ul>
     </div>
   </section>

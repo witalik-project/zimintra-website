@@ -74,17 +74,30 @@
     ],
     "forH": "Kam teikiame paslaugas?",
     "forList": [
-      "Restoranams ir maitinimo įstaigoms",
-      "Prekybos centrams",
-      "Prekybos įmonėms",
-      "Komercinių pastatų valdytojams"
+      {
+        "name": "Restoranams ir maitinimo įstaigoms",
+        "image": ""
+      },
+      {
+        "name": "Prekybos centrams",
+        "image": ""
+      },
+      {
+        "name": "Prekybos įmonėms",
+        "image": ""
+      },
+      {
+        "name": "Komercinių pastatų valdytojams",
+        "image": ""
+      }
     ],
     "geoH": "Veiklos geografija",
     "geoSub": "Vienas techninės priežiūros partneris visose Baltijos šalyse.",
     "geoText": "Suteikiame galimybę tarptautiniu mastu veikiančioms įmonėms turėti vieną techninės priežiūros partnerį visose Baltijos šalyse.",
     "ctaH": "Kurkime ilgalaikį bendradarbiavimą.",
     "ctaP": "Ieškote patikimo techninės priežiūros partnerio savo verslui? Susisiekite su mumis ir aptarkime jūsų poreikius.",
-    "ctaBtn": "Gauti pasiūlymą"
+    "ctaBtn": "Gauti pasiūlymą",
+    "heroImage": ""
   },
   "en": {
     "title": "About us – engineering systems maintenance | Zimintra",
@@ -161,16 +174,29 @@
     ],
     "forH": "Who we serve",
     "forList": [
-      "Restaurants and catering venues",
-      "Shopping centres",
-      "Retail companies",
-      "Commercial building managers"
+      {
+        "name": "Restaurants and catering venues",
+        "image": ""
+      },
+      {
+        "name": "Shopping centres",
+        "image": ""
+      },
+      {
+        "name": "Retail companies",
+        "image": ""
+      },
+      {
+        "name": "Commercial building managers",
+        "image": ""
+      }
     ],
     "geoH": "Where we work",
     "geoSub": "One maintenance partner across the Baltic states.",
     "geoText": "We let international companies have a single maintenance partner in all the Baltic states.",
     "ctaH": "Let’s build a long-term partnership.",
     "ctaP": "Looking for a reliable maintenance partner for your business? Contact us and let’s discuss your needs.",
-    "ctaBtn": "Get a quote"
+    "ctaBtn": "Get a quote",
+    "heroImage": ""
   }
 }

@@ -124,6 +124,7 @@ collections:
               - { name: description, label: SEO description, widget: text }
               - { name: h1, label: H1, widget: string }
               - { name: tagline, label: Paantraštė, widget: string }
+              - { name: heroImage, label: Pagrindinė nuotrauka, widget: image, required: false }
               - { name: p, label: Pastraipos, widget: list }
               - { name: closing, label: Paryškinta pabaiga, widget: text }
               - { name: whyH, label: „Kodėl“ antraštė, widget: string }
@@ -132,7 +133,7 @@ collections:
               - { name: qualLead, label: Kvalifikacijos įvadas, widget: text }
               - { name: qual, label: Sertifikatai, widget: list, fields: *card }
               - { name: forH, label: „Kam teikiame“ antraštė, widget: string }
-              - { name: forList, label: Sektoriai, widget: list }
+              - { name: forList, label: Sektoriai (pavadinimas ir nuotrauka), widget: list, fields: [{ name: name, label: Pavadinimas, widget: string }, { name: image, label: Nuotrauka, widget: image, required: false }] }
               - { name: geoH, label: Geografijos antraštė, widget: string }
               - { name: geoSub, label: Geografijos paantraštė, widget: string }
               - { name: geoText, label: Geografijos tekstas, widget: text }
